@@ -15,9 +15,12 @@ const LAYER_STYLE = {
   muscle: { color: '#b0584a', roughness: 0.6 },
   bone: { color: '#ece3cf', roughness: 0.7 },
   garment: { color: '#9a8f86', roughness: 0.95 },
+  eyes: { color: '#f3eee6', roughness: 0.3 },
 };
 // 下着の下の外性器にあたる皮膚の三角形は描かない（Acu361 の表示と同じ範囲）
 const COVERED = { x: [-35, 35], y: [720, 840], z: [-3, 115] };
+// 眼球（data/display/eyes.glb）の色：白目・虹彩・瞳（水晶体）
+const EYE_COLOR = { Sclera: ['#f3eee6', 0.3], Iris: ['#5a3b28', 0.5], Lens: ['#120d0b', 0.2] };
 // 筋肉の層で表示しないもの：筋を覆う筋膜・筋間中隔と、奥にある滑液包・腱鞘（筋の形が見えるように）
 const HIDE_IN_MUSCLE = /fascia|intermuscular septum|bursa|bursae|tendon sheath|synovial sheath|common flexor tendon sheath/i;
 export const VIEWS = {
@@ -164,6 +167,12 @@ export class Viewer {
             if (idx != null) o.userData.zname = gltf.parser.json.nodes[idx].name;
           }
           o.userData.layer = id;
+          if (id === 'eyes') {
+            const part = (o.userData.zname || '').split('.')[0];
+            const [c, rough] = EYE_COLOR[part] || EYE_COLOR.Sclera;
+            o.material = new THREE.MeshStandardMaterial({ color: c, roughness: rough, metalness: 0 });
+            if (!o.geometry.getAttribute('normal')) o.geometry.computeVertexNormals();
+          }
           if (id === 'muscle' && HIDE_IN_MUSCLE.test(o.userData.zname || '')) o.visible = false;
           if (id === 'skin') { this.trimSkin(o); this.skinMesh = o; }
           if (id === 'garment') this.garmentMesh = o;
@@ -202,7 +211,7 @@ export class Viewer {
   async setLayerMode(mode) {
     this.layerMode = mode;
     this.applyLayers();
-    const need = mode === 'skin' ? ['skin', 'garment'] : mode === 'muscle' ? ['muscle', 'bone'] : ['bone'];
+    const need = mode === 'skin' ? ['skin', 'garment', 'eyes'] : mode === 'muscle' ? ['muscle', 'bone', 'eyes'] : ['bone', 'eyes'];
     if (this.ghostSkin || mode === 'skin') need.push('skin');
     await Promise.all([...new Set(need)].map((id) => this.loadLayer(id)));
     this.applyLayers();
@@ -219,6 +228,7 @@ export class Viewer {
     const vis = {
       skin: m === 'skin' || this.ghostSkin,
       garment: m === 'skin' && !this.editMode,
+      eyes: true,   // 目のくぼみが怖く見えないよう、どの層でも眼球を出す
       muscle: m === 'muscle',
       bone: m === 'muscle' || m === 'bone',
     };

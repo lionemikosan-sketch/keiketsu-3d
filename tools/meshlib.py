@@ -49,6 +49,51 @@ def read_glb_nodes(path):
     return out
 
 
+def read_glb_full(path):
+    """1つ目のノードの (V, N, F, asset)。皮膚のように 1 ノードのモデル用"""
+    b = path.read_bytes()
+    jl = struct.unpack_from("<I", b, 12)[0]
+    j = json.loads(b[20:20 + jl])
+    binary = b[20 + jl + 8:]
+
+    def acc(i, dt, n):
+        a = j["accessors"][i]
+        v = j["bufferViews"][a["bufferView"]]
+        off = v.get("byteOffset", 0) + a.get("byteOffset", 0)
+        return np.frombuffer(binary, dtype=dt, count=a["count"] * n, offset=off).reshape(-1, n).copy()
+
+    nd = j["nodes"][0]
+    pr = j["meshes"][nd["mesh"]]["primitives"][0]
+    V = acc(pr["attributes"]["POSITION"], np.float32, 3)
+    N = acc(pr["attributes"]["NORMAL"], np.float32, 3) if "NORMAL" in pr["attributes"] else None
+    F = acc(pr["indices"], np.uint32, 1).reshape(-1, 3)
+    return V, N, F, nd.get("name", "Skin"), j.get("asset", {})
+
+
+def write_glb(path, name, V, N, F, asset):
+    """1 ノードの GLB（位置・法線・三角形）"""
+    V, F = np.asarray(V, np.float32), np.asarray(F, np.uint32).reshape(-1)
+    arrays = [(V, 34962), (np.asarray(N, np.float32), 34962), (F, 34963)]
+    bin_, views = bytearray(), []
+    for arr, target in arrays:
+        while len(bin_) % 4:
+            bin_.append(0)
+        views.append({"buffer": 0, "byteOffset": len(bin_), "byteLength": arr.nbytes, "target": target})
+        bin_ += arr.tobytes()
+    while len(bin_) % 4:
+        bin_.append(0)
+    accs = [{"bufferView": 0, "componentType": 5126, "count": len(V), "type": "VEC3", "min": V.min(0).tolist(), "max": V.max(0).tolist()},
+            {"bufferView": 1, "componentType": 5126, "count": len(V), "type": "VEC3"},
+            {"bufferView": 2, "componentType": 5125, "count": len(F), "type": "SCALAR"}]
+    gltf = {"asset": {**asset, "version": "2.0"}, "scene": 0, "scenes": [{"nodes": [0]}], "nodes": [{"name": name, "mesh": 0}],
+            "meshes": [{"name": name, "primitives": [{"attributes": {"POSITION": 0, "NORMAL": 1}, "indices": 2, "mode": 4}]}],
+            "accessors": accs, "bufferViews": views, "buffers": [{"byteLength": len(bin_)}]}
+    js = json.dumps(gltf, ensure_ascii=False).encode()
+    js += b" " * ((4 - len(js) % 4) % 4)
+    body = struct.pack("<I4s", len(js), b"JSON") + js + struct.pack("<I4s", len(bin_), b"BIN\0") + bytes(bin_)
+    path.write_bytes(struct.pack("<4sII", b"glTF", 2, 12 + len(body)) + body)
+
+
 class Mesh:
     def __init__(self, V, F):
         self.V, self.F = V, F

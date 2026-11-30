@@ -22,7 +22,7 @@ from pathlib import Path
 import numpy as np
 
 from landmarks import Landmarks
-from meshlib import Mesh, read_glb, read_glb_nodes
+from meshlib import Mesh, read_glb, read_glb_full, read_glb_nodes, write_glb
 
 ROOT = Path(__file__).resolve().parent.parent
 D = ROOT / "data"
@@ -34,9 +34,94 @@ COLORS = {"LU": "#d9648a", "LI": "#a63c8c", "ST": "#8b5a2e", "SP": "#b5880f", "H
           "BL": "#1f5e55", "KI": "#2c4fa8", "PC": "#3f4e5e", "TE": "#e57a2e", "GB": "#6e4bb3", "LR": "#1e9aa0",
           "GV": "#3e9a5e", "CV": "#7a8b2a"}
 LAYERS = {"skin": D / "acu361/body/skin.glb", "muscle": D / "acu361/body/muscle.glb",
-          "bone": D / "acu361/body/bone.glb", "garment": D / "display/garment.glb"}
+          "bone": D / "acu361/body/bone.glb", "garment": D / "display/garment.glb", "eyes": D / "display/eyes.glb"}
 GLTFPACK = ROOT / "node_modules/gltfpack/cli.js"
 FLAGS = ["-cc", "-ce", "ext", "-vp", "16", "-kn", "-ke"]
+
+
+def patch_skin_holes(src, dst, min_y=1640):
+    """表示用の皮膚：頭のてっぺん近くの穴（Acu361 の皮膚にもともとある）をふさぐ。
+    穴のふちの輪に、まわりの頭の丸み（2次の曲面に当てはめる）に沿った輪と中心の点を足して、外向きの三角形でつなぐ"""
+    from collections import defaultdict
+    V, N, F, name, asset = read_glb_full(src)
+    V = V.astype(float)
+    cnt = defaultdict(int)
+    for a, b, c in F:
+        for e in ((a, b), (b, c), (c, a)):
+            cnt[tuple(sorted((int(e[0]), int(e[1]))))] += 1
+    # ふちの辺は向きつきで持つ（輪をたどるため）
+    nxt = {}
+    for a, b, c in F:
+        for u, v in ((a, b), (b, c), (c, a)):
+            if cnt[tuple(sorted((int(u), int(v))))] == 1:
+                nxt[int(v)] = int(u)   # 穴のまわりを逆向きにたどる
+    loops, seen = [], set()
+    for s0 in list(nxt):
+        if s0 in seen:
+            continue
+        loop, u = [], s0
+        while u not in seen and u in nxt:
+            seen.add(u)
+            loop.append(u)
+            u = nxt[u]
+        if u == s0 and len(loop) >= 3:
+            loops.append(loop)
+    newV, newN, newF = [V], [N.astype(float)], [F.astype(np.int64)]
+    base = len(V)
+    filled = []
+    for loop in loops:
+        P = V[loop]
+        if P[:, 1].mean() < min_y:
+            continue
+        c = P.mean(0)
+        # 穴のまわり 50 mm の皮膚を、ふちの法線の向きを高さとする2次の曲面に当てはめる（頭の丸み）
+        nb = N[loop].astype(float).mean(0)
+        nb /= np.linalg.norm(nb)
+        e1 = np.cross(nb, [0, 0, 1.0] if abs(nb[2]) < 0.9 else [1.0, 0, 0])
+        e1 /= np.linalg.norm(e1)
+        e2 = np.cross(nb, e1)
+        near = V[np.linalg.norm(V - c, axis=1) < 50] - c
+        x, y, h = near @ e1, near @ e2, near @ nb
+        A = np.c_[np.ones_like(x), x, y, x * x, x * y, y * y]
+        k, *_ = np.linalg.lstsq(A, h, rcond=None)
+
+        def surf(q):
+            d = q - c
+            u, v = d @ e1, d @ e2
+            hh = k @ [1, u, v, u * u, u * v, v * v]
+            g = np.array([k[1] + 2 * k[3] * u + k[4] * v, k[2] + k[4] * u + 2 * k[5] * v])
+            nn = nb - g[0] * e1 - g[1] * e2
+            return c + u * e1 + v * e2 + hh * nb, nn / np.linalg.norm(nn)
+        rings = [loop]
+        for t in (0.5,):
+            ring = []
+            for q in P:
+                pt, nn = surf(q * (1 - t) + c * t)
+                ring.append(base)
+                newV.append(pt[None]); newN.append(nn[None]); base += 1
+            rings.append(ring)
+        cid = base
+        pc, nc = surf(c)
+        newV.append(pc[None]); newN.append(nc[None]); base += 1
+        allV = np.vstack(newV)
+        n = len(loop)
+        tris = []
+        for r0, r1 in zip(rings[:-1], rings[1:]):
+            for k_ in range(n):
+                a, b = r0[k_], r0[(k_ + 1) % n]
+                a2, b2 = r1[k_], r1[(k_ + 1) % n]
+                tris += [[a, b, b2], [a, b2, a2]]
+        last = rings[-1]
+        tris += [[last[k_], last[(k_ + 1) % n], cid] for k_ in range(n)]
+        tris = np.array(tris)
+        # 三角形の向きを外向き（ふちの法線の向き）にそろえる
+        fn = np.cross(allV[tris[:, 1]] - allV[tris[:, 0]], allV[tris[:, 2]] - allV[tris[:, 0]])
+        flip = fn @ nb < 0
+        tris[flip] = tris[flip][:, [0, 2, 1]]
+        newF.append(tris)
+        filled.append((len(loop), c.round(1).tolist()))
+    write_glb(dst, name, np.vstack(newV), np.vstack(newN), np.vstack(newF), asset)
+    return filled
 
 
 def pack():
@@ -46,6 +131,12 @@ def pack():
     sizes = {}
     for k, src in LAYERS.items():
         dst = OUT / "body" / f"{k}.glb"
+        if k == "skin":
+            # 表示用の皮膚は、頭の穴をふさいだものを使う（データの皮膚は変えない）
+            tmp = D / "build/skin_display.glb"
+            filled = patch_skin_holes(src, tmp)
+            print(f"  皮膚の穴をふさいだ: {filled}")
+            src = tmp
         subprocess.run(["node", str(GLTFPACK), "-i", str(src), "-o", str(dst), *FLAGS], check=True, capture_output=True)
         sizes[k] = dst.stat().st_size
         print(f"  {k}: {src.stat().st_size // 1024} KB → {sizes[k] // 1024} KB")
