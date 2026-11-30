@@ -190,8 +190,9 @@ async function main() {
       const isSel = s.id === sel;
       // 要穴でしぼっているときは、その穴の名前をいつも出す
       if (!isSel && !showNames && !category) return;
-      // 見えている点にだけ名前を出す。回している間（見えている点を調べ直す前）は、選んだ穴の名前だけ
-      if (viewer.visibleIds ? !viewer.visibleIds.has(i) : !(isSel && viewer.isFacing(s))) return;
+      // 見えている点にだけ名前を出す。体の裏を向いた穴は、見えている点を調べ直す前でもすぐ外す
+      if (!viewer.isFacing(s)) return;
+      if (viewer.visibleIds && !viewer.visibleIds.has(i)) return;
       const px = viewer.pointPx(s);
       // 全身が見えているときは、経脈か要穴でしぼったときだけ名前を出す
       if (!isSel && viewer.filter == null && !category && px < 9) return;
@@ -299,7 +300,7 @@ async function main() {
     const site = p.sites.find((s) => s.id === siteId);
     const rvText = (v) => (v === 'OK' ? '<b class="ok">監修済み</b>' : v === '要修正' ? '<b class="ng">修正予定</b>' : '<b>未確認</b>');
     sheet.innerHTML = `
-      <div class="grip" aria-hidden="true"></div>
+      <button class="grip" data-act="grip" aria-label="カードをたたむ・ひろげる"></button>
       <div class="sh-head">
         <span class="mdot" style="--c:${m.color}"></span>
         <div class="sh-name"><h2>${esc(p.name)}</h2><span class="yomi">${esc(p.yomi)}</span></div>
@@ -321,6 +322,7 @@ async function main() {
         ${admin ? admin.sectionHtml(p, siteId) : ''}
       </div>`;
     sheet.hidden = false;
+    sheet.classList.toggle('mini', store.get('mini', false));
     document.body.classList.add('has-sheet');
     sheet.scrollTop = 0;
     drawLabels();
@@ -333,6 +335,7 @@ async function main() {
     const k = list.indexOf(current.point);
     const side = current.siteId.slice(-1);
     const pickSide = (p) => (p.sites.find((s) => s.side === side) || p.sites[0]).id;
+    if (b.dataset.act === 'grip') { setMini(!sheet.classList.contains('mini')); return; }
     if (b.dataset.act === 'close') closeSheet();
     else if (b.dataset.act === 'prev' && list[k - 1]) selectSite(pickSide(list[k - 1]));
     else if (b.dataset.act === 'next' && list[k + 1]) selectSite(pickSide(list[k + 1]));
@@ -371,6 +374,17 @@ async function main() {
   function closeAnat() { anatBox.hidden = true; viewer.highlight(null); }
   anatBox.addEventListener('click', (e) => { if (e.target.closest('.x')) closeAnat(); });
   viewer.onAnatomy = showAnat;
+
+  // カードのつまみ：タップでたたむ・ひろげる。下に滑らせるとたたむ、上に滑らせるとひろげる
+  function setMini(on) { sheet.classList.toggle('mini', on); store.set('mini', on); drawLabels(); }
+  let gripY = null;
+  sheet.addEventListener('pointerdown', (e) => { if (e.target.closest('.grip')) gripY = e.clientY; });
+  sheet.addEventListener('pointerup', (e) => {
+    if (gripY == null) return;
+    const dy = e.clientY - gripY;
+    gripY = null;
+    if (dy > 30) { setMini(true); e.preventDefault(); } else if (dy < -30) { setMini(false); e.preventDefault(); }
+  });
 
   sheet.addEventListener('input', (e) => { if (e.target.dataset.adm && current) admin.onInput(e.target, current); });
 
@@ -441,6 +455,15 @@ async function main() {
   }
   window.addEventListener('hashchange', openHash);
   viewer.loadLayer('skin').then(() => setTimeout(openHash, 100), () => {});
+
+  // はじめて開いたときだけ、操作のヒントを出す（触るか 7 秒で消える）
+  if (!store.get('hinted', false)) {
+    const hint = $('#hint');
+    hint.hidden = false;
+    const hide = () => { hint.hidden = true; store.set('hinted', true); };
+    setTimeout(hide, 7000);
+    $('#view').addEventListener('pointerdown', hide, { once: true });
+  }
 
   // iOS でピンチがページの拡大にならないように
   document.addEventListener('gesturestart', (e) => e.preventDefault());

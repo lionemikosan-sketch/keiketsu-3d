@@ -141,7 +141,8 @@ def main():
                         lo_, hi_ = max(0, k - 6), min(len(P), k + 7)
                         w = [j for j in range(lo_, hi_) if under[j]]
                         d = N[w].mean(0)
-                        if side == "M":
+                        # 正中の線は左右の成分を除く。左右のある線は、正中を越えて反対側の下着に当たらないようにする
+                        if side == "M" or (side == "L" and d[0] < 0) or (side == "R" and d[0] > 0):
                             d[0] = 0.0
                         if np.linalg.norm(d) < 1e-6:
                             continue
@@ -163,14 +164,14 @@ def main():
                             if len(hs):
                                 out_pts[k] = o + d * (hs.max() + OUT_MM)
                                 done[k] = True
-                        # それでも下着に当たらない点は、前後の点のあいだを結ぶ
-                        ok = np.nonzero(done)[0]
-                        for k in idx:
-                            if not done[k] and len(ok) and ok.min() < k < ok.max():
-                                a_, b_ = ok[ok < k].max(), ok[ok > k].min()
-                                t = (k - a_) / (b_ - a_)
-                                out_pts[k] = out_pts[a_] * (1 - t) + out_pts[b_] * t
-                                done[k] = True
+                    # 下着に当たらなかった点（下着の内側に隠れて線が途切れる）は、前後の持ち上げた点のあいだを結ぶ
+                    ok = np.nonzero(done)[0]
+                    for k in idx:
+                        if not done[k] and len(ok) and ok.min() < k < ok.max():
+                            a_, b_ = ok[ok < k].max(), ok[ok > k].min()
+                            t = (k - a_) / (b_ - a_)
+                            out_pts[k] = out_pts[a_] * (1 - t) + out_pts[b_] * t
+                            done[k] = True
                     # 持ち上げた区間を軽くなめらかにする（区間の両端はそのまま）
                     for _ in range(3):
                         sm = out_pts.copy()
@@ -182,7 +183,10 @@ def main():
                 flat = []
                 for q in out_pts:
                     flat += r1(q)
-                segs.append({"side": side, "id": s["id"], "codes": s["codes"], "xyz": flat})
+                seg_out = {"side": side, "id": s["id"], "codes": s["codes"], "xyz": flat}
+                if s.get("dash"):
+                    seg_out["dash"] = True   # 体の内側を通る流れ（点線）
+                segs.append(seg_out)
         lines[mid] = segs
 
     # 骨度の物差し：骨指標（体表の目印）から骨指標までをまっすぐ結ぶ。端の決め方は data/ja/rulers.json（tools/landmarks.py）

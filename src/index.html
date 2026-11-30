@@ -29,32 +29,38 @@
 <main class="stage">
   <canvas id="view" aria-label="3Dの人体。1本指で回す、2本指で拡大・移動、点をタップで選ぶ"></canvas>
   <div id="labels" aria-hidden="true"></div>
-  <div id="views" class="views">
+  <!-- 左上：見る層 -->
+  <div class="side-l">
+    <div class="vseg" id="layers" role="group" aria-label="表示する層">
+      <button data-l="skin" class="on"><i class="ic ic-skin"></i>皮膚</button><button data-l="muscle"><i class="ic ic-muscle"></i>筋肉</button><button data-l="bone"><i class="ic ic-bone"></i>骨格</button>
+    </div>
+    <button class="pill" id="tog-ghost" hidden aria-label="皮膚を半透明で重ねる">透かす</button>
+    <div id="legend" class="legend" hidden aria-label="五兪穴の色"></div>
+  </div>
+  <!-- 右上：視点 -->
+  <div id="views" class="views" role="group" aria-label="視点">
     <button data-v="front">前</button>
     <button data-v="left">左</button>
     <button data-v="back">後</button>
     <button data-v="right">右</button>
   </div>
   <div id="busy" class="busy" hidden></div>
-  <div id="legend" class="legend" hidden aria-label="五兪穴の色"></div>
+  <div id="hint" class="hint" hidden>
+    <p><b>1本指</b>で回す</p>
+    <p><b>2本指</b>で拡大・移動</p>
+    <p><b>点をタップ</b>でツボの説明</p>
+  </div>
 </main>
 
 <section class="dock">
-  <div class="row">
-    <div class="seg" id="layers" role="group" aria-label="表示する層">
-      <button data-l="skin" class="on">皮膚</button><button data-l="muscle">筋肉</button><button data-l="bone">骨格</button>
+  <div class="tabs-row">
+    <div class="tabs" id="chip-mode" role="tablist" aria-label="しぼり方">
+      <button data-mode="mer" class="on" role="tab">経脈</button><button data-mode="cat" role="tab">要穴</button><button data-mode="rul" role="tab">骨度</button>
     </div>
-    <button class="tog" id="tog-ghost" hidden aria-label="皮膚を半透明で重ねる">透かす</button>
-    <span class="sp"></span>
-    <button class="tog" id="tog-names">名前</button>
-    <button class="tog on" id="tog-lines">経脈</button>
+    <button class="itog on" id="tog-names" aria-label="ツボの名前を出す"><i class="ic ic-name"></i>名前</button>
+    <button class="itog on" id="tog-lines" aria-label="経脈の線を出す"><i class="ic ic-line"></i>線</button>
   </div>
-  <div class="pick">
-    <div class="mode" id="chip-mode" role="group" aria-label="しぼり方">
-      <button data-mode="mer" class="on">経脈</button><button data-mode="cat">要穴</button><button data-mode="rul">骨度</button>
-    </div>
-    <div class="chips" id="chips" role="group" aria-label="しぼる"></div>
-  </div>
+  <div class="chips" id="chips" role="group" aria-label="しぼる"></div>
 </section>
 
 <section id="sheet" class="sheet" hidden aria-live="polite"></section>

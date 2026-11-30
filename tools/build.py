@@ -23,7 +23,7 @@ from pathlib import Path
 
 import numpy as np
 
-from lines import regenerate
+from lines import apply_routes, regenerate
 from meshlib import Mesh, read_glb
 
 ROOT = Path(__file__).resolve().parent.parent
@@ -248,10 +248,24 @@ for i, f in final.items():
 # 直した穴を通る経脈の線を、皮膚の上で引き直す（tools/lines.py）
 changed = {i for i, f in final.items() if np.linalg.norm(np.subtract(f["pos"], by_id[i]["pos"])) > 0.005}
 new_lines, regenerated = regenerate(mer_lines, {i: p["pos"] for i, p in by_id.items()}, {i: f["pos"] for i, f in final.items()}, changed, skin)
+# 線の通り道の直し（data/ja/line_routes.json。教科書の流注の順に合わせるなど）
+routes = load("ja/line_routes.json")["routes"]
+for r in routes:
+    if r["meridian"] not in new_lines["meridians"]:
+        FAIL(f"線の通り道の直し: 経脈 {r['meridian']} がない")
+    for sg in r.get("segments", []):
+        for c in sg["codes"]:
+            if not c.startswith("wp:") and c not in codes:
+                FAIL(f"線の通り道の直し {r['meridian']} {sg['id']}: 穴 {c} がない")
+            if c.startswith("wp:") and c[3:] not in r.get("waypoints", {}):
+                FAIL(f"線の通り道の直し {r['meridian']} {sg['id']}: 通過点 {c} の位置がない")
+new_lines, rerouted = apply_routes(new_lines, routes, {i: f["pos"] for i, f in final.items()}, skin)
+regenerated = regenerated + rerouted
 for r in regenerated:
     seg = next(s for s in new_lines["meridians"][r["meridian"]]["lines"][r["side"]] if s["id"] == r["segment"])
     hs = [skin_distance(q) for q in seg["points"][::3]]
-    if max(hs) > 2.5 or min(hs) < 0.3:
+    # 点線（体の内側を通る流れ）は、わきの下などで腕の皮膚に触れることがあるので、離れすぎていないかだけを見る
+    if (max(hs) > 2.5 or min(hs) < 0.3) and not (seg.get("dash") and max(hs) <= 5):
         FAIL(f"引き直した経脈の線 {r['meridian']} {r['side']} {r['segment']} が皮膚から {min(hs):.1f}〜{max(hs):.1f} mm（1.2 mm のはず）")
 
 

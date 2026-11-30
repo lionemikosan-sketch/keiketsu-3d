@@ -1,0 +1,179 @@
+{
+ "note": "経脈の線の通り道の直し。Acu361 の線（data/acu361/meridians.json）は書き換えず、ビルドのときにここの直しを当てる（tools/lines.py の apply_routes）。replace の区間を segments に置き換える。pairs の template は元の線をずらして使う、chord は皮膚の上をまっすぐ結ぶ。wp:名前 は waypoints の通過点（左側の位置。右側は左右対称）。dash は体の内側を通る流れで、点線で描く。",
+ "routes": [
+  {
+   "meridian": "ST",
+   "replace": "leg",
+   "remove_segment": "fenglong",
+   "segments": [
+    {
+     "id": "leg",
+     "codes": [
+      "ST30",
+      "ST31",
+      "ST32",
+      "ST33",
+      "ST34",
+      "ST35",
+      "ST36",
+      "ST37",
+      "ST38",
+      "ST39",
+      "ST40",
+      "ST41",
+      "ST42",
+      "ST43",
+      "ST44",
+      "ST45"
+     ],
+     "pairs": {
+      "ST39>ST40": {
+       "chord": true
+      },
+      "ST40>ST41": {
+       "template": "ST39>ST41"
+      }
+     }
+    }
+   ],
+   "reason": "教科書（経絡経穴概論）の流注の順「下巨虚 → 豊隆 → 解渓」に合わせる。Acu361 は条口から豊隆への短い枝で描いていた（2026-11-30 ユーザー指定）"
+  },
+  {
+   "meridian": "BL",
+   "replace": "sacral",
+   "segments": [
+    {
+     "id": "sacral",
+     "codes": [
+      "BL31",
+      "BL32",
+      "BL33",
+      "BL34",
+      "BL35",
+      "BL36",
+      "BL37",
+      "BL40"
+     ]
+    }
+   ],
+   "reason": "教科書の流注図：内側の線は 会陽 → 承扶 → 殷門 → 委中 とまっすぐ下りる（浮郄・委陽は外側の線）。Acu361 は殷門から浮郄・委陽を通していた"
+  },
+  {
+   "meridian": "BL",
+   "replace": "back-outer",
+   "segments": [
+    {
+     "id": "back-outer",
+     "codes": [
+      "BL10",
+      "BL41",
+      "BL42",
+      "BL43",
+      "BL44",
+      "BL45",
+      "BL46",
+      "BL47",
+      "BL48",
+      "BL49",
+      "BL50",
+      "BL51",
+      "BL52",
+      "BL53",
+      "BL54",
+      "BL38",
+      "BL39",
+      "BL40"
+     ],
+     "pairs": {
+      "BL54>BL38": {
+       "template": "BL54>BL40"
+      }
+     }
+    }
+   ],
+   "reason": "教科書の流注図：外側の線は 秩辺 → 浮郄 → 委陽 → 委中 と下りる。Acu361 は秩辺から委中へ直接つないでいた"
+  },
+  {
+   "meridian": "KI",
+   "replace": "thigh",
+   "segments": [
+    {
+     "id": "thigh",
+     "codes": [
+      "KI10",
+      "wp:ki_thigh",
+      "wp:ki_groin",
+      "KI11"
+     ],
+     "dash": true,
+     "same_side": true
+    }
+   ],
+   "waypoints": {
+    "ki_thigh": [
+     7.8,
+     639.4,
+     -19.5
+    ],
+    "ki_groin": [
+     45.2,
+     830.3,
+     60.8
+    ]
+   },
+   "reason": "教科書の流注図：陰谷から上の大腿部は体の内側を通る流れ（点線）で、大腿の内側を上がる。Acu361 は外陰部の上を通る体表の線で描いていた。内ももを上がり、鼡径部から横骨へつなぐ点線にする（股の下をくぐらないよう、その側の皮膚だけを通す）"
+  },
+  {
+   "meridian": "GB",
+   "replace": "trunk",
+   "segments": [
+    {
+     "id": "trunk",
+     "codes": [
+      "GB20",
+      "GB21"
+     ]
+    },
+    {
+     "id": "axilla",
+     "codes": [
+      "GB21",
+      "wp:gb_axilla",
+      "GB22"
+     ],
+     "dash": true,
+     "pairs": {
+      "GB21>wp:gb_axilla": {
+       "max_abs_x": 158
+      },
+      "wp:gb_axilla>GB22": {
+       "max_abs_x": 163
+      }
+     }
+    },
+    {
+     "id": "trunk2",
+     "codes": [
+      "GB22",
+      "GB23",
+      "GB24",
+      "GB25",
+      "GB26",
+      "GB27",
+      "GB28",
+      "GB29",
+      "GB30"
+     ]
+    }
+   ],
+   "waypoints": {
+    "gb_axilla": [
+     150.0,
+     1340.0,
+     -70.0
+    ]
+   },
+   "reason": "教科書の流注図：肩井から淵腋へは、わきの下を通る点線でつなぐ。Acu361 は肩井から前頸部の欠盆（胃経）を通していた"
+  }
+ ]
+}

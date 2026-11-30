@@ -365,11 +365,13 @@ export class Viewer {
     if (this.lineItems) {
       for (const [m, it] of this.lineItems) {
         const on = this.showLines && this.visibleMeridian(m);
-        it.line.visible = on;
-        // 要穴でしぼっているときは、経脈の線を薄くして点を目立たせる
-        it.mat.color.copy(it.base);
-        if (cat) it.mat.color.lerp(LINE_FADE, 0.72);
-        it.mat.linewidth = (this.filter === m ? 3.2 : cat ? 1.6 : 2.0) * this.renderer.getPixelRatio();
+        for (const p of it.parts) {
+          p.line.visible = on;
+          // 要穴でしぼっているときは、経脈の線を薄くして点を目立たせる
+          p.mat.color.copy(it.base);
+          if (cat) p.mat.color.lerp(LINE_FADE, 0.72);
+          p.mat.linewidth = (this.filter === m ? 3.2 : cat ? 1.6 : 2.0) * p.scale * this.renderer.getPixelRatio();
+        }
       }
     }
     this.dirty = true;
@@ -395,22 +397,32 @@ export class Viewer {
   buildLines() {
     this.lineItems = new Map();
     this.lineGroup = new THREE.Group();
-    for (const m of this.atlas.meridians) {
-      const segs = this.atlas.lines[m.id] || [];
-      const pos = [];
-      for (const s of segs) {
-        const a = s.xyz;
-        for (let k = 0; k + 5 < a.length; k += 3) pos.push(a[k], a[k + 1], a[k + 2], a[k + 3], a[k + 4], a[k + 5]);
-      }
+    const make = (pos, color, dashed) => {
       const geo = new LineSegmentsGeometry();
       geo.setPositions(pos);
-      const mat = new LineMaterial({ color: new THREE.Color(m.color), linewidth: 2, worldUnits: false });
       // 線は皮膚から 1.2 mm 浮いているので、手前に描く補正は付けない（付けると縁で裏の線がにじむ）
+      // 点線（体の内側を通る流れ）は細く、少し薄く
+      const mat = new LineMaterial({ color: color.clone(), linewidth: 2, worldUnits: false, dashed, dashSize: 6, gapSize: 6,
+                                     transparent: dashed, opacity: dashed ? 0.7 : 1 });
       const line = new LineSegments2(geo, mat);
+      if (dashed) line.computeLineDistances();
       line.frustumCulled = false;
       line.renderOrder = 2;
       this.lineGroup.add(line);
-      this.lineItems.set(m.id, { line, mat, base: new THREE.Color(m.color) });
+      return { line, mat, scale: dashed ? 0.7 : 1 };
+    };
+    for (const m of this.atlas.meridians) {
+      const segs = this.atlas.lines[m.id] || [];
+      const solid = [], dash = [];
+      for (const s of segs) {
+        const a = s.xyz, out = s.dash ? dash : solid;
+        for (let k = 0; k + 5 < a.length; k += 3) out.push(a[k], a[k + 1], a[k + 2], a[k + 3], a[k + 4], a[k + 5]);
+      }
+      const base = new THREE.Color(m.color);
+      // 実線（体表の流れ）と点線（体の内側を通る流れ）
+      const parts = [make(solid, base, false)];
+      if (dash.length) parts.push(make(dash, base, true));
+      this.lineItems.set(m.id, { parts, base });
     }
     this.scene.add(this.lineGroup);
   }
@@ -488,7 +500,7 @@ export class Viewer {
     this.camera.aspect = w / h;
     this.camera.updateProjectionMatrix();
     const dpr = this.renderer.getPixelRatio();
-    for (const it of this.lineItems?.values() || []) it.mat.resolution.set(w * dpr, h * dpr);
+    for (const it of this.lineItems?.values() || []) for (const p of it.parts) p.mat.resolution.set(w * dpr, h * dpr);
     if (this.rulerMat) { this.rulerMat.resolution.set(w * dpr, h * dpr); this.rulerMat.linewidth = 2 * dpr; }
     this.refreshStates();
     this.dirty = true;
@@ -644,13 +656,17 @@ export class Viewer {
   }
 
   // ほかの体の部分に隠れずに見えている点（番号の Set）。名前のラベルに使う。カメラが止まってから調べる
-  computeVisible() {
-    const W = Math.max(1, Math.round(this.width / 2)), H = Math.max(1, Math.round(this.height / 2));
-    if (!this.visRT || this.visRT.width !== W || this.visRT.height !== H) {
-      this.visRT?.dispose();
-      this.visRT = new THREE.WebGLRenderTarget(W, H);
-      this.visBuf = new Uint8Array(W * H * 4);
+  // div：画面の何分の1の大きさで調べるか（動いている間は 3 で軽く、止まったら 2 でていねいに）
+  computeVisible(div = 2) {
+    const W = Math.max(1, Math.round(this.width / div)), H = Math.max(1, Math.round(this.height / div));
+    this.visRTs ||= {};
+    let t = this.visRTs[div];
+    if (!t || t.rt.width !== W || t.rt.height !== H) {
+      t?.rt.dispose();
+      t = this.visRTs[div] = { rt: new THREE.WebGLRenderTarget(W, H), buf: new Uint8Array(W * H * 4) };
     }
+    this.visRT = t.rt;
+    this.visBuf = t.buf;
     this.renderIds(this.visRT, this.visBuf, W, H, null, false);
     const seen = new Set();
     const b = this.visBuf;
@@ -724,10 +740,13 @@ export class Viewer {
     // カメラが動いたら、見えている点の情報は古くなる（止まってから調べ直すまで名前を出さない）
     const e = this.camera.matrixWorld.elements, pe = this.camera.projectionMatrix.elements;
     const key = `${e.map((v) => v.toFixed(3)).join()}|${pe[0].toFixed(4)}|${pe[5].toFixed(4)}`;
-    if (key !== this.camKey) { this.camKey = key; this.visibleIds = null; }
+    const moved = key !== this.camKey;
+    this.camKey = key;
     this.updatePointUniforms(this.pointMat, this.width, this.height);
     this.updateRulers();
     this.renderer.render(this.scene, this.camera);
+    // 動いている間も、0.12 秒ごとに見えている点を調べ直す（名前を出したまま、裏に回った穴の名前を外すため）
+    if (moved && now - (this.lastVis || 0) > 120) { this.computeVisible(3); this.lastVis = now; }
     this.onCamera?.();
     // 動きが止まってから、隠れていない点を調べ直す
     clearTimeout(this.visTimer);

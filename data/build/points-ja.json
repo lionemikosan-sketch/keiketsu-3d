@@ -15846,5 +15846,132 @@
    ]
   }
  ],
- "regenerated_meridian_segments": []
+ "regenerated_meridian_segments": [
+  {
+   "meridian": "ST",
+   "side": "L",
+   "segment": "leg",
+   "intervals": [
+    "ST39→ST40",
+    "ST40→ST41"
+   ],
+   "route": true
+  },
+  {
+   "meridian": "ST",
+   "side": "R",
+   "segment": "leg",
+   "intervals": [
+    "ST39→ST40",
+    "ST40→ST41"
+   ],
+   "route": true
+  },
+  {
+   "meridian": "BL",
+   "side": "L",
+   "segment": "sacral",
+   "intervals": [
+    "BL37→BL40"
+   ],
+   "route": true
+  },
+  {
+   "meridian": "BL",
+   "side": "R",
+   "segment": "sacral",
+   "intervals": [
+    "BL37→BL40"
+   ],
+   "route": true
+  },
+  {
+   "meridian": "BL",
+   "side": "L",
+   "segment": "back-outer",
+   "intervals": [
+    "BL54→BL38"
+   ],
+   "route": true
+  },
+  {
+   "meridian": "BL",
+   "side": "R",
+   "segment": "back-outer",
+   "intervals": [
+    "BL54→BL38"
+   ],
+   "route": true
+  },
+  {
+   "meridian": "KI",
+   "side": "L",
+   "segment": "thigh",
+   "intervals": [
+    "KI10→wp:ki_thigh",
+    "wp:ki_thigh→wp:ki_groin",
+    "wp:ki_groin→KI11"
+   ],
+   "route": true
+  },
+  {
+   "meridian": "KI",
+   "side": "R",
+   "segment": "thigh",
+   "intervals": [
+    "KI10→wp:ki_thigh",
+    "wp:ki_thigh→wp:ki_groin",
+    "wp:ki_groin→KI11"
+   ],
+   "route": true
+  },
+  {
+   "meridian": "GB",
+   "side": "L",
+   "segment": "trunk",
+   "intervals": [],
+   "route": true
+  },
+  {
+   "meridian": "GB",
+   "side": "L",
+   "segment": "axilla",
+   "intervals": [
+    "GB21→wp:gb_axilla",
+    "wp:gb_axilla→GB22"
+   ],
+   "route": true
+  },
+  {
+   "meridian": "GB",
+   "side": "L",
+   "segment": "trunk2",
+   "intervals": [],
+   "route": true
+  },
+  {
+   "meridian": "GB",
+   "side": "R",
+   "segment": "trunk",
+   "intervals": [],
+   "route": true
+  },
+  {
+   "meridian": "GB",
+   "side": "R",
+   "segment": "axilla",
+   "intervals": [
+    "GB21→wp:gb_axilla",
+    "wp:gb_axilla→GB22"
+   ],
+   "route": true
+  },
+  {
+   "meridian": "GB",
+   "side": "R",
+   "segment": "trunk2",
+   "intervals": [],
+   "route": true
+  }
+ ]
 }
