@@ -39,9 +39,11 @@ fs.writeFileSync(path.join(OUT, 'manifest.webmanifest'), JSON.stringify({
   icons: [{ src: 'icon-192.png', sizes: '192x192', type: 'image/png' }, { src: 'icon-512.png', sizes: '512x512', type: 'image/png', purpose: 'any maskable' }],
 }, null, 1) + '\n');
 
+// 版の番号つきの URL で保存する。新しい版のファイルは URL が変わるので、必ずネットから取り直す
+const VERSIONED = (f) => (f === 'index.html' ? './' : ['manifest.webmanifest', 'icon-180.png', 'icon-192.png', 'icon-512.png'].includes(f) ? f : `${f}?v=${V}`);
 fs.writeFileSync(path.join(OUT, 'sw.js'), `// 自動で作るファイル（tools/bundle.mjs）。直接直さない
 const V = 'acu3d-${V}';
-const SHELL = ${JSON.stringify(SHELL.map((f) => (f === 'index.html' ? './' : f)))};
+const SHELL = ${JSON.stringify(SHELL.map(VERSIONED))};
 self.addEventListener('install', (e) => {
   e.waitUntil(caches.open(V).then((c) => c.addAll(SHELL)).then(() => self.skipWaiting()));
 });
@@ -57,8 +59,8 @@ self.addEventListener('fetch', (e) => {
       .catch(() => caches.match('./')));
     return;
   }
-  // そのほかは保存したものを先に使う（筋肉・骨は初めて開いたときに保存する）
-  e.respondWith(caches.match(r, { ignoreSearch: true }).then((hit) => hit || fetch(r).then((res) => {
+  // そのほかは、同じ URL（版の番号まで同じ）で保存したものを先に使う。なければネットから取って保存する
+  e.respondWith(caches.match(r).then((hit) => hit || fetch(r).then((res) => {
     if (res.ok) { const c = res.clone(); caches.open(V).then((k) => k.put(r, c)); }
     return res;
   })));

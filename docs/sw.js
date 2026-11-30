@@ -1,6 +1,6 @@
 // 自動で作るファイル（tools/bundle.mjs）。直接直さない
-const V = 'acu3d-be5f4cb27c';
-const SHELL = ["./","app.js","style.css","manifest.webmanifest","icon-180.png","icon-192.png","icon-512.png","data/atlas.json","body/skin.glb","body/garment.glb"];
+const V = 'acu3d-ae5fe2d425';
+const SHELL = ["./","app.js?v=ae5fe2d425","style.css?v=ae5fe2d425","manifest.webmanifest","icon-180.png","icon-192.png","icon-512.png","data/atlas.json?v=ae5fe2d425","body/skin.glb?v=ae5fe2d425","body/garment.glb?v=ae5fe2d425"];
 self.addEventListener('install', (e) => {
   e.waitUntil(caches.open(V).then((c) => c.addAll(SHELL)).then(() => self.skipWaiting()));
 });
@@ -16,8 +16,8 @@ self.addEventListener('fetch', (e) => {
       .catch(() => caches.match('./')));
     return;
   }
-  // そのほかは保存したものを先に使う（筋肉・骨は初めて開いたときに保存する）
-  e.respondWith(caches.match(r, { ignoreSearch: true }).then((hit) => hit || fetch(r).then((res) => {
+  // そのほかは、同じ URL（版の番号まで同じ）で保存したものを先に使う。なければネットから取って保存する
+  e.respondWith(caches.match(r).then((hit) => hit || fetch(r).then((res) => {
     if (res.ok) { const c = res.clone(); caches.open(V).then((k) => k.put(r, c)); }
     return res;
   })));

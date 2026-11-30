@@ -88,7 +88,8 @@ void main() {
 }`;
 
 export class Viewer {
-  constructor(canvas, atlas, { onSelect, onProgress, onCamera }) {
+  constructor(canvas, atlas, { onSelect, onProgress, onCamera, version = 'dev' }) {
+    this.version = version;
     this.atlas = atlas;
     this.onSelect = onSelect;
     this.onProgress = onProgress;
@@ -153,7 +154,7 @@ export class Viewer {
     this.scene.add(L.group);
     this.layers[id] = L;
     L.promise = new Promise((resolve, reject) => {
-      this.loader().load(`body/${id}.glb`, (gltf) => {
+      this.loader().load(`body/${id}.glb?v=${this.version}`, (gltf) => {
         gltf.scene.traverse((o) => {
           if (!o.isMesh) return;
           o.material = mat;

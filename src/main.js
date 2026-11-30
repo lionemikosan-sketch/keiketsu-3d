@@ -4,6 +4,9 @@ import { buildIndex, search } from './search.js';
 import { createAdmin } from './admin.js';
 
 const $ = (s, el = document) => el.querySelector(s);
+// この版の番号（index.html が app.js?v=… で読む）。データにも付けて、端末に残った古いデータを使わないようにする
+export const VER = new URL(import.meta.url).searchParams.get('v') || 'dev';
+const vurl = (u) => `${u}?v=${VER}`;
 const esc = (s) => String(s ?? '').replace(/[&<>"]/g, (c) => ({ '&': '&amp;', '<': '&lt;', '>': '&gt;', '"': '&quot;' }[c]));
 const SIDE = { L: '左', R: '右', M: '正中' };
 // 寸を教科書の書き方に（12 → 1尺2寸、8.5 → 8寸5分）
@@ -18,7 +21,7 @@ const store = {
 };
 
 async function main() {
-  const atlas = await fetch('data/atlas.json').then((r) => { if (!r.ok) throw new Error(r.status); return r.json(); });
+  const atlas = await fetch(vurl('data/atlas.json')).then((r) => { if (!r.ok) throw new Error(r.status); return r.json(); });
   const mer = Object.fromEntries(atlas.meridians.map((m) => [m.id, m]));
   const byCode = new Map(atlas.points.map((p) => [p.code, p]));
   const merPoints = {};
@@ -29,6 +32,7 @@ async function main() {
   const loading = $('#loading'), bar = $('#loading .bar i'), busy = $('#busy');
   const prog = {};
   const viewer = new Viewer($('#view'), atlas, {
+    version: VER,
     onSelect: (id, why) => (id ? selectSite(id, { fly: true }) : closeSheet()),
     onProgress: (id, f) => {
       prog[id] = f;
@@ -356,7 +360,7 @@ async function main() {
   async function showAnat(an) {
     if (!sheet.hidden) closeSheet();
     if (!anatNames) {
-      try { anatNames = await fetch('data/anatomy.json').then((r) => r.json()); } catch { anatNames = { bone: {}, muscle: {} }; }
+      try { anatNames = await fetch(vurl('data/anatomy.json')).then((r) => r.json()); } catch { anatNames = { bone: {}, muscle: {} }; }
     }
     const base = an.name.replace(/\.(l|r)$/, '');
     const side = /\.l$/.test(an.name) ? '左' : /\.r$/.test(an.name) ? '右' : '';

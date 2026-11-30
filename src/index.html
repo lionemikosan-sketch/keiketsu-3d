@@ -109,6 +109,13 @@
   <p>人体モデルを読み込んでいます</p>
 </div>
 
+<script>
+  // 新しい版のサービスワーカーに切り替わったら、1回だけ開き直す（前の版を開いたことのある端末で、古いファイルが混ざらないように）
+  if ('serviceWorker' in navigator && navigator.serviceWorker.controller) {
+    let reloaded = false;
+    navigator.serviceWorker.addEventListener('controllerchange', () => { if (!reloaded) { reloaded = true; location.reload(); } });
+  }
+</script>
 <script type="module" src="app.js?v=__V__"></script>
 </body>
 </html>

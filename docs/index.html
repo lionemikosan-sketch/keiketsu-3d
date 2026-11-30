@@ -13,7 +13,7 @@
 <link rel="manifest" href="manifest.webmanifest">
 <link rel="icon" href="icon-192.png">
 <link rel="apple-touch-icon" href="icon-180.png">
-<link rel="stylesheet" href="style.css?v=be5f4cb27c">
+<link rel="stylesheet" href="style.css?v=ae5fe2d425">
 </head>
 <body>
 <header class="top">
@@ -109,6 +109,13 @@
   <p>人体モデルを読み込んでいます</p>
 </div>
 
-<script type="module" src="app.js?v=be5f4cb27c"></script>
+<script>
+  // 新しい版のサービスワーカーに切り替わったら、1回だけ開き直す（前の版を開いたことのある端末で、古いファイルが混ざらないように）
+  if ('serviceWorker' in navigator && navigator.serviceWorker.controller) {
+    let reloaded = false;
+    navigator.serviceWorker.addEventListener('controllerchange', () => { if (!reloaded) { reloaded = true; location.reload(); } });
+  }
+</script>
+<script type="module" src="app.js?v=ae5fe2d425"></script>
 </body>
 </html>
