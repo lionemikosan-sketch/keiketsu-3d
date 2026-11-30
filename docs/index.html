@@ -1,0 +1,108 @@
+<!doctype html>
+<html lang="ja">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width,initial-scale=1,maximum-scale=1,user-scalable=no,viewport-fit=cover">
+<title>経穴3Dアトラス</title>
+<meta name="description" content="361穴と十四経脈を、3Dの人体で見る。スマホ・iPad向け。">
+<meta name="theme-color" content="#F26A1B">
+<meta name="apple-mobile-web-app-capable" content="yes">
+<meta name="mobile-web-app-capable" content="yes">
+<meta name="apple-mobile-web-app-status-bar-style" content="default">
+<meta name="apple-mobile-web-app-title" content="経穴3D">
+<link rel="manifest" href="manifest.webmanifest">
+<link rel="icon" href="icon-192.png">
+<link rel="apple-touch-icon" href="icon-180.png">
+<link rel="stylesheet" href="style.css?v=7c1bdb5f5f">
+</head>
+<body>
+<header class="top">
+  <button id="btn-info" class="icon" aria-label="使い方と出典">
+    <svg viewBox="0 0 24 24" aria-hidden="true"><circle cx="12" cy="12" r="9.5" fill="none" stroke="currentColor" stroke-width="2"/><path d="M12 10.5v6" stroke="currentColor" stroke-width="2.2" stroke-linecap="round"/><circle cx="12" cy="7.4" r="1.4" fill="currentColor"/></svg>
+  </button>
+  <h1>経穴3Dアトラス<span id="mer-name" hidden></span></h1>
+  <button id="btn-search" class="icon" aria-label="経穴をさがす">
+    <svg viewBox="0 0 24 24" aria-hidden="true"><circle cx="10.5" cy="10.5" r="6.5" fill="none" stroke="currentColor" stroke-width="2.2"/><path d="M15.5 15.5 20 20" stroke="currentColor" stroke-width="2.4" stroke-linecap="round"/></svg>
+  </button>
+</header>
+
+<main class="stage">
+  <canvas id="view" aria-label="3Dの人体。1本指で回す、2本指で拡大・移動、点をタップで選ぶ"></canvas>
+  <div id="labels" aria-hidden="true"></div>
+  <div id="views" class="views">
+    <button data-v="front">前</button>
+    <button data-v="left">左</button>
+    <button data-v="back">後</button>
+    <button data-v="right">右</button>
+  </div>
+  <div id="busy" class="busy" hidden></div>
+  <div id="legend" class="legend" hidden aria-label="五兪穴の色"></div>
+</main>
+
+<section class="dock">
+  <div class="row">
+    <div class="seg" id="layers" role="group" aria-label="表示する層">
+      <button data-l="skin" class="on">皮膚</button><button data-l="muscle">筋肉</button><button data-l="bone">骨格</button>
+    </div>
+    <button class="tog" id="tog-ghost" hidden aria-label="皮膚を半透明で重ねる">透かす</button>
+    <span class="sp"></span>
+    <button class="tog" id="tog-names">名前</button>
+    <button class="tog on" id="tog-lines">経脈</button>
+  </div>
+  <div class="pick">
+    <div class="mode" id="chip-mode" role="group" aria-label="しぼり方">
+      <button data-mode="mer" class="on">経脈</button><button data-mode="cat">要穴</button><button data-mode="rul">骨度</button>
+    </div>
+    <div class="chips" id="chips" role="group" aria-label="しぼる"></div>
+  </div>
+</section>
+
+<section id="sheet" class="sheet" hidden aria-live="polite"></section>
+
+<section id="anat" class="anat" hidden aria-live="polite"></section>
+
+<div id="search" class="search" hidden>
+  <div class="sbar">
+    <svg viewBox="0 0 24 24" aria-hidden="true"><circle cx="10.5" cy="10.5" r="6.5" fill="none" stroke="currentColor" stroke-width="2.2"/><path d="M15.5 15.5 20 20" stroke="currentColor" stroke-width="2.4" stroke-linecap="round"/></svg>
+    <input type="search" inputmode="search" enterkeyhint="search" autocomplete="off" placeholder="穴名・よみ・LU7・経絡名">
+    <button class="close">閉じる</button>
+  </div>
+  <ul id="results"></ul>
+</div>
+
+<div id="about" class="about" hidden>
+  <div class="card">
+    <button class="close x" aria-label="閉じる">×</button>
+    <h2>使い方</h2>
+    <ul class="how">
+      <li><b>回す</b>：1本指でドラッグ</li>
+      <li><b>拡大・縮小</b>：2本指でつまむ・ひろげる</li>
+      <li><b>動かす</b>：2本指でドラッグ</li>
+      <li><b>経穴を見る</b>：点をタップすると、その穴に寄って取り方を出します</li>
+      <li><b>さがす</b>：右上の虫めがね。穴名・よみ・LU7 などのコード・経絡名で探せます</li>
+      <li><b>しぼる</b>：下の「経脈」で1つの経脈だけを、「要穴」で原穴・絡穴・郄穴・五兪穴などだけを目立たせます。両方を組み合わせることもできます</li>
+      <li><b>筋肉・骨の名前</b>：「筋肉」「骨格」を表示しているとき、点のない所をタップすると、その筋肉・骨の名前が出ます（日本語名は監修待ち）。筋の形が見えるよう、筋膜・筋間中隔・滑液包・腱鞘は表示していません</li>
+      <li><b>骨度</b>：下の「骨度」で部位を選ぶと、骨度法の物差し（1寸ごとの目盛りつき）を出します。物差しの名前は監修待ちです</li>
+      <li><b>要穴を全身で見る</b>：解説カードの分類（原穴など）をタップすると、同じ分類の穴が全身で光ります</li>
+    </ul>
+    <h2>この地図について</h2>
+    <p>経穴の位置は、AIで推測したものではありません。公開データ Acu361（7人の鍼灸師が1穴ずつ合議して決めた、WHO 2008 の361穴の位置）を使っています。日本の教科書と照らし合わせる監修を進めているところで、取り方の文は監修が済むまで「教科書と照合中」と出します。</p>
+    <p>人体は1人の成人男性のモデルです。体格には個人差があるため、実際の取穴は骨度法と触察で行ってください。学習用で、医療行為の判断に使うものではありません。</p>
+    <h2>出典とライセンス</h2>
+    <p class="src"></p>
+    <ul class="attr"></ul>
+    <p>位置・経脈・人体のデータは CC BY-SA 4.0 です。穴名の並びは WHO Standard Acupuncture Point Locations in the Western Pacific Region (2008) によります。</p>
+    <button id="adm-entry" class="adm-entry">先生用：監修モード</button>
+  </div>
+</div>
+
+<div id="loading" class="loading">
+  <div class="logo" aria-hidden="true"><span></span></div>
+  <h2>経穴3Dアトラス</h2>
+  <div class="bar"><i></i></div>
+  <p>人体モデルを読み込んでいます</p>
+</div>
+
+<script type="module" src="app.js?v=7c1bdb5f5f"></script>
+</body>
+</html>

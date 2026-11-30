@@ -1,0 +1,11 @@
+{
+  "dataset": "Acu361",
+  "version": "1.0.1",
+  "repository": "https://github.com/Elwyn921/Acu361",
+  "commit": "f5cd195b03e65f3fb99c383fae91040ee964830c",
+  "commit_date": "2026-11-26T14:50:38-05:00",
+  "copied": "2026-11-30",
+  "doi": "10.5281/zenodo.24448101",
+  "license": "CC-BY-SA-4.0",
+  "note": "このフォルダは Acu361 の配布物をそのまま写したもの。中身は書き換えない。直したい位置は data/review/overrides.json に書く。"
+}

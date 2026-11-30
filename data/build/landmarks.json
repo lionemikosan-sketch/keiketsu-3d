@@ -1,0 +1,224 @@
+{
+ "note": "骨度の物差しの端（目印）をどこから求めたか。監修用",
+ "landmarks": {
+  "ant_hairline_M": "Acu361 anterior_hairline_mid",
+  "post_hairline_M": "Acu361 posterior_hairline_mid",
+  "glabella_M": "Acu361 glabella",
+  "frontal_corner_L": "ST8（L）",
+  "frontal_corner_R": "ST8（R）",
+  "mastoid_L": "Acu361 mastoid_tip_L",
+  "mastoid_R": "Acu361 mastoid_tip_R",
+  "jugular_notch_M": "Manubrium of sternum の top_mid（骨から皮膚まで 10.6 mm）",
+  "xiphisternal_M": "Body of sternum の bottom_mid（骨から皮膚まで 6.1 mm）",
+  "navel_M": "CV8（M）",
+  "pubic_top_M": "Hip bone.r・Hip bone.l の pubic_top（骨から皮膚まで 30.0 mm）",
+  "nipple_L": "ST17（L）",
+  "nipple_R": "ST17（R）",
+  "scapula_medial_L": "Scapula.l の medial_at_level（骨から皮膚まで 30.0 mm）",
+  "scapula_medial_R": "Scapula.r の medial_at_level（骨から皮膚まで 30.0 mm）",
+  "wrist_crease_L": "LU9・HT7 の中点",
+  "finger_tip_L": "PC9（L）",
+  "wrist_crease_R": "LU9・HT7 の中点",
+  "finger_tip_R": "PC9（R）",
+  "axillary_fold_L": "Acu361 ant_axillary_fold_L",
+  "cubital_crease_L": "LI11・HT3 の中点",
+  "axillary_fold_R": "Acu361 ant_axillary_fold_R",
+  "cubital_crease_R": "LI11・HT3 の中点",
+  "pubic_top_L": "Hip bone.r・Hip bone.l の pubic_top（骨から皮膚まで 30.0 mm）",
+  "patella_base_L": "Patella.l の top（骨から皮膚まで 32.8 mm）",
+  "pubic_top_R": "Hip bone.r・Hip bone.l の pubic_top（骨から皮膚まで 30.0 mm）",
+  "patella_base_R": "Patella.r の top（骨から皮膚まで 32.8 mm）",
+  "patella_apex_L": "Patella.l の bottom（骨から皮膚まで 23.4 mm）",
+  "med_malleolus_L": "Tibia.l の medial_prominence（骨から皮膚まで 1.9 mm）",
+  "patella_apex_R": "Patella.r の bottom（骨から皮膚まで 23.4 mm）",
+  "med_malleolus_R": "Tibia.r の medial_prominence（骨から皮膚まで 1.9 mm）",
+  "tibial_condyle_L": "SP9（L）",
+  "tibial_condyle_R": "SP9（R）",
+  "greater_trochanter_L": "Femur.l の trochanter_top（骨から皮膚まで 38.6 mm）",
+  "popliteal_crease_L": "BL40（L）",
+  "greater_trochanter_R": "Femur.r の trochanter_top（骨から皮膚まで 38.6 mm）",
+  "popliteal_crease_R": "BL40（R）",
+  "gluteal_fold_L": "BL36（L）",
+  "gluteal_fold_R": "BL36（R）",
+  "popliteal_lateral_L": "BL39（L）",
+  "lat_malleolus_L": "Fibula.l の lateral_prominence（骨から皮膚まで 8.6 mm）",
+  "popliteal_lateral_R": "BL39（R）",
+  "lat_malleolus_R": "Fibula.r の lateral_prominence（骨から皮膚まで 8.6 mm）",
+  "sole_L": "Acu361 sole_L",
+  "sole_R": "Acu361 sole_R",
+  "toe_tip_L": "Distal phalanx of fifth finger of foot.l・Distal phalanx of first finger of foot.l・Distal phalanx of fourth finger of foot.l・Distal phalanx of second finger of foot.l・Distal phalanx of third finger of foot.l の toe_front（骨から皮膚まで 0.3 mm）",
+  "heel_L": "Calcaneus.l の most_posterior（骨から皮膚まで 9.9 mm）",
+  "toe_tip_R": "Distal phalanx of fifth finger of foot.r・Distal phalanx of first finger of foot.r・Distal phalanx of fourth finger of foot.r・Distal phalanx of second finger of foot.r・Distal phalanx of third finger of foot.r の toe_front（骨から皮膚まで 0.3 mm）",
+  "heel_R": "Calcaneus.r の most_posterior（骨から皮膚まで 9.9 mm）"
+ },
+ "bone_points": {
+  "jugular_notch_M": {
+   "bone_point": [
+    -2.76,
+    1399.82,
+    45.94
+   ],
+   "skin_depth_mm": 10.6
+  },
+  "xiphisternal_M": {
+   "bone_point": [
+    -1.09,
+    1241.78,
+    109.41
+   ],
+   "skin_depth_mm": 6.1
+  },
+  "pubic_top_M": {
+   "bone_point": [
+    -7.81,
+    853.97,
+    42.83
+   ],
+   "skin_depth_mm": 30.0
+  },
+  "scapula_medial_L": {
+   "bone_point": [
+    60.61,
+    1368.07,
+    -100.09
+   ],
+   "skin_depth_mm": 30.0
+  },
+  "scapula_medial_R": {
+   "bone_point": [
+    -60.61,
+    1368.07,
+    -100.09
+   ],
+   "skin_depth_mm": 30.0
+  },
+  "pubic_top_L": {
+   "bone_point": [
+    -7.81,
+    853.97,
+    42.83
+   ],
+   "skin_depth_mm": 30.0
+  },
+  "patella_base_L": {
+   "bone_point": [
+    88.52,
+    464.73,
+    8.13
+   ],
+   "skin_depth_mm": 32.8
+  },
+  "pubic_top_R": {
+   "bone_point": [
+    -7.81,
+    853.97,
+    42.83
+   ],
+   "skin_depth_mm": 30.0
+  },
+  "patella_base_R": {
+   "bone_point": [
+    -88.52,
+    464.73,
+    8.13
+   ],
+   "skin_depth_mm": 32.8
+  },
+  "patella_apex_L": {
+   "bone_point": [
+    87.1,
+    423.81,
+    5.55
+   ],
+   "skin_depth_mm": 23.4
+  },
+  "med_malleolus_L": {
+   "bone_point": [
+    45.8,
+    84.87,
+    -37.77
+   ],
+   "skin_depth_mm": 1.9
+  },
+  "patella_apex_R": {
+   "bone_point": [
+    -87.1,
+    423.81,
+    5.55
+   ],
+   "skin_depth_mm": 23.4
+  },
+  "med_malleolus_R": {
+   "bone_point": [
+    -45.8,
+    84.87,
+    -37.77
+   ],
+   "skin_depth_mm": 1.9
+  },
+  "greater_trochanter_L": {
+   "bone_point": [
+    129.69,
+    859.42,
+    -22.16
+   ],
+   "skin_depth_mm": 38.6
+  },
+  "greater_trochanter_R": {
+   "bone_point": [
+    -129.69,
+    859.42,
+    -22.16
+   ],
+   "skin_depth_mm": 38.6
+  },
+  "lat_malleolus_L": {
+   "bone_point": [
+    108.5,
+    64.71,
+    -54.22
+   ],
+   "skin_depth_mm": 8.6
+  },
+  "lat_malleolus_R": {
+   "bone_point": [
+    -108.5,
+    64.71,
+    -54.22
+   ],
+   "skin_depth_mm": 8.6
+  },
+  "toe_tip_L": {
+   "bone_point": [
+    102.75,
+    11.63,
+    137.31
+   ],
+   "skin_depth_mm": 0.3
+  },
+  "heel_L": {
+   "bone_point": [
+    80.43,
+    34.77,
+    -91.56
+   ],
+   "skin_depth_mm": 9.9
+  },
+  "toe_tip_R": {
+   "bone_point": [
+    -102.75,
+    11.63,
+    137.31
+   ],
+   "skin_depth_mm": 0.3
+  },
+  "heel_R": {
+   "bone_point": [
+    -80.43,
+    34.77,
+    -91.56
+   ],
+   "skin_depth_mm": 9.9
+  }
+ }
+}

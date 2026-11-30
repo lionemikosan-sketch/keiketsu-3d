@@ -1,0 +1,5 @@
+{
+ "note": "監修の記録。監修表（Excel）を tools/review_xlsx.py import で取り込むと、ここが書き換わる。",
+ "statuses": ["未確認", "OK", "要修正"],
+ "points": {}
+}

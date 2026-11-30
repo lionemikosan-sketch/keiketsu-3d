@@ -1,0 +1,5 @@
+node_modules/
+.DS_Store
+__pycache__/
+# 監修用の書類（番号・表・照合の報告）は公開しない
+監修/

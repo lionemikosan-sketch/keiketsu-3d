@@ -1,0 +1,662 @@
+{
+ "imported_from": "output/keiketsu-app（経穴暗唱アプリ）",
+ "imported": "2026-11-30",
+ "note": "要穴の分類。members の code は WHO のコード。直すときはこのファイルを直す。",
+ "categories": [
+  {
+   "id": "sei",
+   "label": "井穴",
+   "group": "五兪穴"
+  },
+  {
+   "id": "ei",
+   "label": "滎穴",
+   "group": "五兪穴"
+  },
+  {
+   "id": "yu",
+   "label": "兪穴",
+   "group": "五兪穴"
+  },
+  {
+   "id": "kei",
+   "label": "経穴",
+   "group": "五兪穴"
+  },
+  {
+   "id": "go",
+   "label": "合穴",
+   "group": "五兪穴"
+  },
+  {
+   "id": "gen",
+   "label": "原穴"
+  },
+  {
+   "id": "raku",
+   "label": "絡穴"
+  },
+  {
+   "id": "geki",
+   "label": "郄穴"
+  },
+  {
+   "id": "bo",
+   "label": "募穴"
+  },
+  {
+   "id": "haiyu",
+   "label": "背部兪穴"
+  },
+  {
+   "id": "hachie",
+   "label": "八会穴"
+  },
+  {
+   "id": "hachimyaku",
+   "label": "八脈交会穴"
+  },
+  {
+   "id": "gego",
+   "label": "下合穴"
+  },
+  {
+   "id": "siso",
+   "label": "四総穴"
+  }
+ ],
+ "members": {
+  "sei": [
+   {
+    "code": "LU11",
+    "gogyo": "木"
+   },
+   {
+    "code": "LI1",
+    "gogyo": "金"
+   },
+   {
+    "code": "ST45",
+    "gogyo": "金"
+   },
+   {
+    "code": "SP1",
+    "gogyo": "木"
+   },
+   {
+    "code": "HT9",
+    "gogyo": "木"
+   },
+   {
+    "code": "SI1",
+    "gogyo": "金"
+   },
+   {
+    "code": "BL67",
+    "gogyo": "金"
+   },
+   {
+    "code": "KI1",
+    "gogyo": "木"
+   },
+   {
+    "code": "PC9",
+    "gogyo": "木"
+   },
+   {
+    "code": "TE1",
+    "gogyo": "金"
+   },
+   {
+    "code": "GB44",
+    "gogyo": "金"
+   },
+   {
+    "code": "LR1",
+    "gogyo": "木"
+   }
+  ],
+  "ei": [
+   {
+    "code": "LU10",
+    "gogyo": "火"
+   },
+   {
+    "code": "LI2",
+    "gogyo": "水"
+   },
+   {
+    "code": "ST44",
+    "gogyo": "水"
+   },
+   {
+    "code": "SP2",
+    "gogyo": "火"
+   },
+   {
+    "code": "HT8",
+    "gogyo": "火"
+   },
+   {
+    "code": "SI2",
+    "gogyo": "水"
+   },
+   {
+    "code": "BL66",
+    "gogyo": "水"
+   },
+   {
+    "code": "KI2",
+    "gogyo": "火"
+   },
+   {
+    "code": "PC8",
+    "gogyo": "火"
+   },
+   {
+    "code": "TE2",
+    "gogyo": "水"
+   },
+   {
+    "code": "GB43",
+    "gogyo": "水"
+   },
+   {
+    "code": "LR2",
+    "gogyo": "火"
+   }
+  ],
+  "yu": [
+   {
+    "code": "LU9",
+    "gogyo": "土"
+   },
+   {
+    "code": "LI3",
+    "gogyo": "木"
+   },
+   {
+    "code": "ST43",
+    "gogyo": "木"
+   },
+   {
+    "code": "SP3",
+    "gogyo": "土"
+   },
+   {
+    "code": "HT7",
+    "gogyo": "土"
+   },
+   {
+    "code": "SI3",
+    "gogyo": "木"
+   },
+   {
+    "code": "BL65",
+    "gogyo": "木"
+   },
+   {
+    "code": "KI3",
+    "gogyo": "土"
+   },
+   {
+    "code": "PC7",
+    "gogyo": "土"
+   },
+   {
+    "code": "TE3",
+    "gogyo": "木"
+   },
+   {
+    "code": "GB41",
+    "gogyo": "木"
+   },
+   {
+    "code": "LR3",
+    "gogyo": "土"
+   }
+  ],
+  "kei": [
+   {
+    "code": "LU8",
+    "gogyo": "金"
+   },
+   {
+    "code": "LI5",
+    "gogyo": "火"
+   },
+   {
+    "code": "ST41",
+    "gogyo": "火"
+   },
+   {
+    "code": "SP5",
+    "gogyo": "金"
+   },
+   {
+    "code": "HT4",
+    "gogyo": "金"
+   },
+   {
+    "code": "SI5",
+    "gogyo": "火"
+   },
+   {
+    "code": "BL60",
+    "gogyo": "火"
+   },
+   {
+    "code": "KI7",
+    "gogyo": "金"
+   },
+   {
+    "code": "PC5",
+    "gogyo": "金"
+   },
+   {
+    "code": "TE6",
+    "gogyo": "火"
+   },
+   {
+    "code": "GB38",
+    "gogyo": "火"
+   },
+   {
+    "code": "LR4",
+    "gogyo": "金"
+   }
+  ],
+  "go": [
+   {
+    "code": "LU5",
+    "gogyo": "水"
+   },
+   {
+    "code": "LI11",
+    "gogyo": "土"
+   },
+   {
+    "code": "ST36",
+    "gogyo": "土"
+   },
+   {
+    "code": "SP9",
+    "gogyo": "水"
+   },
+   {
+    "code": "HT3",
+    "gogyo": "水"
+   },
+   {
+    "code": "SI8",
+    "gogyo": "土"
+   },
+   {
+    "code": "BL40",
+    "gogyo": "土"
+   },
+   {
+    "code": "KI10",
+    "gogyo": "水"
+   },
+   {
+    "code": "PC3",
+    "gogyo": "水"
+   },
+   {
+    "code": "TE10",
+    "gogyo": "土"
+   },
+   {
+    "code": "GB34",
+    "gogyo": "土"
+   },
+   {
+    "code": "LR8",
+    "gogyo": "水"
+   }
+  ],
+  "gen": [
+   {
+    "code": "LU9"
+   },
+   {
+    "code": "LI4"
+   },
+   {
+    "code": "ST42"
+   },
+   {
+    "code": "SP3"
+   },
+   {
+    "code": "HT7"
+   },
+   {
+    "code": "SI4"
+   },
+   {
+    "code": "BL64"
+   },
+   {
+    "code": "KI3"
+   },
+   {
+    "code": "PC7"
+   },
+   {
+    "code": "TE4"
+   },
+   {
+    "code": "GB40"
+   },
+   {
+    "code": "LR3"
+   }
+  ],
+  "raku": [
+   {
+    "code": "LU7"
+   },
+   {
+    "code": "LI6"
+   },
+   {
+    "code": "ST40"
+   },
+   {
+    "code": "SP4"
+   },
+   {
+    "code": "HT5"
+   },
+   {
+    "code": "SI7"
+   },
+   {
+    "code": "BL58"
+   },
+   {
+    "code": "KI4"
+   },
+   {
+    "code": "PC6"
+   },
+   {
+    "code": "TE5"
+   },
+   {
+    "code": "GB37"
+   },
+   {
+    "code": "LR5"
+   },
+   {
+    "code": "GV1",
+    "note": "督脈"
+   },
+   {
+    "code": "CV15",
+    "note": "任脈"
+   },
+   {
+    "code": "SP21",
+    "note": "脾の大絡"
+   }
+  ],
+  "geki": [
+   {
+    "code": "LU6"
+   },
+   {
+    "code": "LI7"
+   },
+   {
+    "code": "ST34"
+   },
+   {
+    "code": "SP8"
+   },
+   {
+    "code": "HT6"
+   },
+   {
+    "code": "SI6"
+   },
+   {
+    "code": "BL63"
+   },
+   {
+    "code": "KI5"
+   },
+   {
+    "code": "PC4"
+   },
+   {
+    "code": "TE7"
+   },
+   {
+    "code": "GB36"
+   },
+   {
+    "code": "LR6"
+   },
+   {
+    "code": "KI8",
+    "note": "陰蹻脈"
+   },
+   {
+    "code": "BL59",
+    "note": "陽蹻脈"
+   },
+   {
+    "code": "KI9",
+    "note": "陰維脈"
+   },
+   {
+    "code": "GB35",
+    "note": "陽維脈"
+   }
+  ],
+  "bo": [
+   {
+    "code": "LU1",
+    "organ": "肺"
+   },
+   {
+    "code": "ST25",
+    "organ": "大腸"
+   },
+   {
+    "code": "CV12",
+    "organ": "胃"
+   },
+   {
+    "code": "LR13",
+    "organ": "脾"
+   },
+   {
+    "code": "CV14",
+    "organ": "心"
+   },
+   {
+    "code": "CV4",
+    "organ": "小腸"
+   },
+   {
+    "code": "CV3",
+    "organ": "膀胱"
+   },
+   {
+    "code": "GB25",
+    "organ": "腎"
+   },
+   {
+    "code": "CV17",
+    "organ": "心包"
+   },
+   {
+    "code": "CV5",
+    "organ": "三焦"
+   },
+   {
+    "code": "GB24",
+    "organ": "胆"
+   },
+   {
+    "code": "LR14",
+    "organ": "肝"
+   }
+  ],
+  "haiyu": [
+   {
+    "code": "BL13"
+   },
+   {
+    "code": "BL14"
+   },
+   {
+    "code": "BL15"
+   },
+   {
+    "code": "BL18"
+   },
+   {
+    "code": "BL19"
+   },
+   {
+    "code": "BL20"
+   },
+   {
+    "code": "BL21"
+   },
+   {
+    "code": "BL22"
+   },
+   {
+    "code": "BL23"
+   },
+   {
+    "code": "BL25"
+   },
+   {
+    "code": "BL27"
+   },
+   {
+    "code": "BL28"
+   }
+  ],
+  "hachie": [
+   {
+    "code": "LR13",
+    "kind": "臓会"
+   },
+   {
+    "code": "CV12",
+    "kind": "腑会"
+   },
+   {
+    "code": "CV17",
+    "kind": "気会"
+   },
+   {
+    "code": "BL17",
+    "kind": "血会"
+   },
+   {
+    "code": "GB34",
+    "kind": "筋会"
+   },
+   {
+    "code": "LU9",
+    "kind": "脈会"
+   },
+   {
+    "code": "BL11",
+    "kind": "骨会"
+   },
+   {
+    "code": "GB39",
+    "kind": "髄会"
+   }
+  ],
+  "hachimyaku": [
+   {
+    "code": "SP4",
+    "vessel": "衝脈"
+   },
+   {
+    "code": "PC6",
+    "vessel": "陰維脈"
+   },
+   {
+    "code": "GB41",
+    "vessel": "帯脈"
+   },
+   {
+    "code": "TE5",
+    "vessel": "陽維脈"
+   },
+   {
+    "code": "SI3",
+    "vessel": "督脈"
+   },
+   {
+    "code": "BL62",
+    "vessel": "陽蹻脈"
+   },
+   {
+    "code": "LU7",
+    "vessel": "任脈"
+   },
+   {
+    "code": "KI6",
+    "vessel": "陰蹻脈"
+   }
+  ],
+  "gego": [
+   {
+    "code": "ST36",
+    "organ": "胃"
+   },
+   {
+    "code": "ST37",
+    "organ": "大腸"
+   },
+   {
+    "code": "ST39",
+    "organ": "小腸"
+   },
+   {
+    "code": "BL40",
+    "organ": "膀胱"
+   },
+   {
+    "code": "BL39",
+    "organ": "三焦"
+   },
+   {
+    "code": "GB34",
+    "organ": "胆"
+   }
+  ],
+  "siso": [
+   {
+    "code": "ST36",
+    "area": "肚腹"
+   },
+   {
+    "code": "BL40",
+    "area": "腰背"
+   },
+   {
+    "code": "LU7",
+    "area": "頭項"
+   },
+   {
+    "code": "LI4",
+    "area": "面口"
+   }
+  ]
+ }
+}

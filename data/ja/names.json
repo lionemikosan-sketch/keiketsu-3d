@@ -1,0 +1,2648 @@
+{
+ "imported_from": "output/keiketsu-app（経穴暗唱アプリ）",
+ "imported": "2026-11-30",
+ "note": "日本語の穴名と読み。経絡＋番号（WHO 2008）で Acu361 のコードと結ぶ。直すときはこのファイルを直す。 読みは教科書（経絡経穴概論）のふりがなに合わせ、「の」を入れない（2026-11-30 ユーザー指定。経穴暗唱アプリは「の」入りのまま）。",
+ "meridians": [
+  {
+   "id": "LU",
+   "name": "手の太陰肺経",
+   "yomi": "てのたいいんはいけい",
+   "short": "肺経",
+   "element": "metal",
+   "count": 11
+  },
+  {
+   "id": "LI",
+   "name": "手の陽明大腸経",
+   "yomi": "てのようめいだいちょうけい",
+   "short": "大腸経",
+   "element": "metal",
+   "count": 20
+  },
+  {
+   "id": "ST",
+   "name": "足の陽明胃経",
+   "yomi": "あしのようめいいけい",
+   "short": "胃経",
+   "element": "earth",
+   "count": 45
+  },
+  {
+   "id": "SP",
+   "name": "足の太陰脾経",
+   "yomi": "あしのたいいんひけい",
+   "short": "脾経",
+   "element": "earth",
+   "count": 21
+  },
+  {
+   "id": "HT",
+   "name": "手の少陰心経",
+   "yomi": "てのしょういんしんけい",
+   "short": "心経",
+   "element": "fire",
+   "count": 9
+  },
+  {
+   "id": "SI",
+   "name": "手の太陽小腸経",
+   "yomi": "てのたいようしょうちょうけい",
+   "short": "小腸経",
+   "element": "fire",
+   "count": 19
+  },
+  {
+   "id": "BL",
+   "name": "足の太陽膀胱経",
+   "yomi": "あしのたいようぼうこうけい",
+   "short": "膀胱経",
+   "element": "water",
+   "count": 67
+  },
+  {
+   "id": "KI",
+   "name": "足の少陰腎経",
+   "yomi": "あしのしょういんじんけい",
+   "short": "腎経",
+   "element": "water",
+   "count": 27
+  },
+  {
+   "id": "PC",
+   "name": "手の厥陰心包経",
+   "yomi": "てのけっちんしんぽうけい",
+   "short": "心包経",
+   "element": "fire",
+   "count": 9
+  },
+  {
+   "id": "TE",
+   "name": "手の少陽三焦経",
+   "yomi": "てのしょうようさんしょうけい",
+   "short": "三焦経",
+   "element": "fire",
+   "count": 23
+  },
+  {
+   "id": "GB",
+   "name": "足の少陽胆経",
+   "yomi": "あしのしょうようたんけい",
+   "short": "胆経",
+   "element": "wood",
+   "count": 44
+  },
+  {
+   "id": "LR",
+   "name": "足の厥陰肝経",
+   "yomi": "あしのけっちんかんけい",
+   "short": "肝経",
+   "element": "wood",
+   "count": 14
+  },
+  {
+   "id": "GV",
+   "name": "督脈",
+   "yomi": "とくみゃく",
+   "short": "督脈",
+   "element": "gov",
+   "count": 28
+  },
+  {
+   "id": "CV",
+   "name": "任脈",
+   "yomi": "にんみゃく",
+   "short": "任脈",
+   "element": "conc",
+   "count": 24
+  }
+ ],
+ "points": [
+  {
+   "code": "LU1",
+   "meridian": "LU",
+   "index": 1,
+   "name": "中府",
+   "yomi": "ちゅうふ"
+  },
+  {
+   "code": "LU2",
+   "meridian": "LU",
+   "index": 2,
+   "name": "雲門",
+   "yomi": "うんもん"
+  },
+  {
+   "code": "LU3",
+   "meridian": "LU",
+   "index": 3,
+   "name": "天府",
+   "yomi": "てんぷ"
+  },
+  {
+   "code": "LU4",
+   "meridian": "LU",
+   "index": 4,
+   "name": "侠白",
+   "yomi": "きょうはく"
+  },
+  {
+   "code": "LU5",
+   "meridian": "LU",
+   "index": 5,
+   "name": "尺沢",
+   "yomi": "しゃくたく"
+  },
+  {
+   "code": "LU6",
+   "meridian": "LU",
+   "index": 6,
+   "name": "孔最",
+   "yomi": "こうさい"
+  },
+  {
+   "code": "LU7",
+   "meridian": "LU",
+   "index": 7,
+   "name": "列欠",
+   "yomi": "れっけつ"
+  },
+  {
+   "code": "LU8",
+   "meridian": "LU",
+   "index": 8,
+   "name": "経渠",
+   "yomi": "けいきょ"
+  },
+  {
+   "code": "LU9",
+   "meridian": "LU",
+   "index": 9,
+   "name": "太淵",
+   "yomi": "たいえん"
+  },
+  {
+   "code": "LU10",
+   "meridian": "LU",
+   "index": 10,
+   "name": "魚際",
+   "yomi": "ぎょさい"
+  },
+  {
+   "code": "LU11",
+   "meridian": "LU",
+   "index": 11,
+   "name": "少商",
+   "yomi": "しょうしょう"
+  },
+  {
+   "code": "LI1",
+   "meridian": "LI",
+   "index": 1,
+   "name": "商陽",
+   "yomi": "しょうよう"
+  },
+  {
+   "code": "LI2",
+   "meridian": "LI",
+   "index": 2,
+   "name": "二間",
+   "yomi": "じかん"
+  },
+  {
+   "code": "LI3",
+   "meridian": "LI",
+   "index": 3,
+   "name": "三間",
+   "yomi": "さんかん"
+  },
+  {
+   "code": "LI4",
+   "meridian": "LI",
+   "index": 4,
+   "name": "合谷",
+   "yomi": "ごうこく"
+  },
+  {
+   "code": "LI5",
+   "meridian": "LI",
+   "index": 5,
+   "name": "陽渓",
+   "yomi": "ようけい"
+  },
+  {
+   "code": "LI6",
+   "meridian": "LI",
+   "index": 6,
+   "name": "偏歴",
+   "yomi": "へんれき"
+  },
+  {
+   "code": "LI7",
+   "meridian": "LI",
+   "index": 7,
+   "name": "温溜",
+   "yomi": "おんる"
+  },
+  {
+   "code": "LI8",
+   "meridian": "LI",
+   "index": 8,
+   "name": "下廉",
+   "yomi": "げれん"
+  },
+  {
+   "code": "LI9",
+   "meridian": "LI",
+   "index": 9,
+   "name": "上廉",
+   "yomi": "じょうれん"
+  },
+  {
+   "code": "LI10",
+   "meridian": "LI",
+   "index": 10,
+   "name": "手三里",
+   "yomi": "てさんり"
+  },
+  {
+   "code": "LI11",
+   "meridian": "LI",
+   "index": 11,
+   "name": "曲池",
+   "yomi": "きょくち"
+  },
+  {
+   "code": "LI12",
+   "meridian": "LI",
+   "index": 12,
+   "name": "肘髎",
+   "yomi": "ちゅうりょう"
+  },
+  {
+   "code": "LI13",
+   "meridian": "LI",
+   "index": 13,
+   "name": "手五里",
+   "yomi": "てごり"
+  },
+  {
+   "code": "LI14",
+   "meridian": "LI",
+   "index": 14,
+   "name": "臂臑",
+   "yomi": "ひじゅ"
+  },
+  {
+   "code": "LI15",
+   "meridian": "LI",
+   "index": 15,
+   "name": "肩髃",
+   "yomi": "けんぐう"
+  },
+  {
+   "code": "LI16",
+   "meridian": "LI",
+   "index": 16,
+   "name": "巨骨",
+   "yomi": "ここつ"
+  },
+  {
+   "code": "LI17",
+   "meridian": "LI",
+   "index": 17,
+   "name": "天鼎",
+   "yomi": "てんてい"
+  },
+  {
+   "code": "LI18",
+   "meridian": "LI",
+   "index": 18,
+   "name": "扶突",
+   "yomi": "ふとつ"
+  },
+  {
+   "code": "LI19",
+   "meridian": "LI",
+   "index": 19,
+   "name": "禾髎",
+   "yomi": "かりょう"
+  },
+  {
+   "code": "LI20",
+   "meridian": "LI",
+   "index": 20,
+   "name": "迎香",
+   "yomi": "げいこう"
+  },
+  {
+   "code": "ST1",
+   "meridian": "ST",
+   "index": 1,
+   "name": "承泣",
+   "yomi": "しょうきゅう"
+  },
+  {
+   "code": "ST2",
+   "meridian": "ST",
+   "index": 2,
+   "name": "四白",
+   "yomi": "しはく"
+  },
+  {
+   "code": "ST3",
+   "meridian": "ST",
+   "index": 3,
+   "name": "巨髎",
+   "yomi": "こりょう"
+  },
+  {
+   "code": "ST4",
+   "meridian": "ST",
+   "index": 4,
+   "name": "地倉",
+   "yomi": "ちそう"
+  },
+  {
+   "code": "ST5",
+   "meridian": "ST",
+   "index": 5,
+   "name": "大迎",
+   "yomi": "だいげい"
+  },
+  {
+   "code": "ST6",
+   "meridian": "ST",
+   "index": 6,
+   "name": "頬車",
+   "yomi": "きょうしゃ"
+  },
+  {
+   "code": "ST7",
+   "meridian": "ST",
+   "index": 7,
+   "name": "下関",
+   "yomi": "げかん"
+  },
+  {
+   "code": "ST8",
+   "meridian": "ST",
+   "index": 8,
+   "name": "頭維",
+   "yomi": "ずい"
+  },
+  {
+   "code": "ST9",
+   "meridian": "ST",
+   "index": 9,
+   "name": "人迎",
+   "yomi": "じんげい"
+  },
+  {
+   "code": "ST10",
+   "meridian": "ST",
+   "index": 10,
+   "name": "水突",
+   "yomi": "すいとつ"
+  },
+  {
+   "code": "ST11",
+   "meridian": "ST",
+   "index": 11,
+   "name": "気舎",
+   "yomi": "きしゃ"
+  },
+  {
+   "code": "ST12",
+   "meridian": "ST",
+   "index": 12,
+   "name": "欠盆",
+   "yomi": "けつぼん"
+  },
+  {
+   "code": "ST13",
+   "meridian": "ST",
+   "index": 13,
+   "name": "気戸",
+   "yomi": "きこ"
+  },
+  {
+   "code": "ST14",
+   "meridian": "ST",
+   "index": 14,
+   "name": "庫房",
+   "yomi": "こぼう"
+  },
+  {
+   "code": "ST15",
+   "meridian": "ST",
+   "index": 15,
+   "name": "屋翳",
+   "yomi": "おくえい"
+  },
+  {
+   "code": "ST16",
+   "meridian": "ST",
+   "index": 16,
+   "name": "膺窓",
+   "yomi": "ようそう"
+  },
+  {
+   "code": "ST17",
+   "meridian": "ST",
+   "index": 17,
+   "name": "乳中",
+   "yomi": "にゅうちゅう"
+  },
+  {
+   "code": "ST18",
+   "meridian": "ST",
+   "index": 18,
+   "name": "乳根",
+   "yomi": "にゅうこん"
+  },
+  {
+   "code": "ST19",
+   "meridian": "ST",
+   "index": 19,
+   "name": "不容",
+   "yomi": "ふよう"
+  },
+  {
+   "code": "ST20",
+   "meridian": "ST",
+   "index": 20,
+   "name": "承満",
+   "yomi": "しょうまん"
+  },
+  {
+   "code": "ST21",
+   "meridian": "ST",
+   "index": 21,
+   "name": "梁門",
+   "yomi": "りょうもん"
+  },
+  {
+   "code": "ST22",
+   "meridian": "ST",
+   "index": 22,
+   "name": "関門",
+   "yomi": "かんもん"
+  },
+  {
+   "code": "ST23",
+   "meridian": "ST",
+   "index": 23,
+   "name": "太乙",
+   "yomi": "たいいつ"
+  },
+  {
+   "code": "ST24",
+   "meridian": "ST",
+   "index": 24,
+   "name": "滑肉門",
+   "yomi": "かつにくもん"
+  },
+  {
+   "code": "ST25",
+   "meridian": "ST",
+   "index": 25,
+   "name": "天枢",
+   "yomi": "てんすう"
+  },
+  {
+   "code": "ST26",
+   "meridian": "ST",
+   "index": 26,
+   "name": "外陵",
+   "yomi": "がいりょう"
+  },
+  {
+   "code": "ST27",
+   "meridian": "ST",
+   "index": 27,
+   "name": "大巨",
+   "yomi": "だいこ"
+  },
+  {
+   "code": "ST28",
+   "meridian": "ST",
+   "index": 28,
+   "name": "水道",
+   "yomi": "すいどう"
+  },
+  {
+   "code": "ST29",
+   "meridian": "ST",
+   "index": 29,
+   "name": "帰来",
+   "yomi": "きらい"
+  },
+  {
+   "code": "ST30",
+   "meridian": "ST",
+   "index": 30,
+   "name": "気衝",
+   "yomi": "きしょう"
+  },
+  {
+   "code": "ST31",
+   "meridian": "ST",
+   "index": 31,
+   "name": "髀関",
+   "yomi": "ひかん"
+  },
+  {
+   "code": "ST32",
+   "meridian": "ST",
+   "index": 32,
+   "name": "伏兎",
+   "yomi": "ふくと"
+  },
+  {
+   "code": "ST33",
+   "meridian": "ST",
+   "index": 33,
+   "name": "陰市",
+   "yomi": "いんし"
+  },
+  {
+   "code": "ST34",
+   "meridian": "ST",
+   "index": 34,
+   "name": "梁丘",
+   "yomi": "りょうきゅう"
+  },
+  {
+   "code": "ST35",
+   "meridian": "ST",
+   "index": 35,
+   "name": "犢鼻",
+   "yomi": "とくび"
+  },
+  {
+   "code": "ST36",
+   "meridian": "ST",
+   "index": 36,
+   "name": "足三里",
+   "yomi": "あしさんり"
+  },
+  {
+   "code": "ST37",
+   "meridian": "ST",
+   "index": 37,
+   "name": "上巨虚",
+   "yomi": "じょうこきょ"
+  },
+  {
+   "code": "ST38",
+   "meridian": "ST",
+   "index": 38,
+   "name": "条口",
+   "yomi": "じょうこう"
+  },
+  {
+   "code": "ST39",
+   "meridian": "ST",
+   "index": 39,
+   "name": "下巨虚",
+   "yomi": "げこきょ"
+  },
+  {
+   "code": "ST40",
+   "meridian": "ST",
+   "index": 40,
+   "name": "豊隆",
+   "yomi": "ほうりゅう"
+  },
+  {
+   "code": "ST41",
+   "meridian": "ST",
+   "index": 41,
+   "name": "解渓",
+   "yomi": "かいけい"
+  },
+  {
+   "code": "ST42",
+   "meridian": "ST",
+   "index": 42,
+   "name": "衝陽",
+   "yomi": "しょうよう"
+  },
+  {
+   "code": "ST43",
+   "meridian": "ST",
+   "index": 43,
+   "name": "陥谷",
+   "yomi": "かんこく"
+  },
+  {
+   "code": "ST44",
+   "meridian": "ST",
+   "index": 44,
+   "name": "内庭",
+   "yomi": "ないてい"
+  },
+  {
+   "code": "ST45",
+   "meridian": "ST",
+   "index": 45,
+   "name": "厲兌",
+   "yomi": "れいだ"
+  },
+  {
+   "code": "SP1",
+   "meridian": "SP",
+   "index": 1,
+   "name": "隠白",
+   "yomi": "いんぱく"
+  },
+  {
+   "code": "SP2",
+   "meridian": "SP",
+   "index": 2,
+   "name": "大都",
+   "yomi": "だいと"
+  },
+  {
+   "code": "SP3",
+   "meridian": "SP",
+   "index": 3,
+   "name": "太白",
+   "yomi": "たいはく"
+  },
+  {
+   "code": "SP4",
+   "meridian": "SP",
+   "index": 4,
+   "name": "公孫",
+   "yomi": "こうそん"
+  },
+  {
+   "code": "SP5",
+   "meridian": "SP",
+   "index": 5,
+   "name": "商丘",
+   "yomi": "しょうきゅう"
+  },
+  {
+   "code": "SP6",
+   "meridian": "SP",
+   "index": 6,
+   "name": "三陰交",
+   "yomi": "さんいんこう"
+  },
+  {
+   "code": "SP7",
+   "meridian": "SP",
+   "index": 7,
+   "name": "漏谷",
+   "yomi": "ろうこく"
+  },
+  {
+   "code": "SP8",
+   "meridian": "SP",
+   "index": 8,
+   "name": "地機",
+   "yomi": "ちき"
+  },
+  {
+   "code": "SP9",
+   "meridian": "SP",
+   "index": 9,
+   "name": "陰陵泉",
+   "yomi": "いんりょうせん"
+  },
+  {
+   "code": "SP10",
+   "meridian": "SP",
+   "index": 10,
+   "name": "血海",
+   "yomi": "けっかい"
+  },
+  {
+   "code": "SP11",
+   "meridian": "SP",
+   "index": 11,
+   "name": "箕門",
+   "yomi": "きもん"
+  },
+  {
+   "code": "SP12",
+   "meridian": "SP",
+   "index": 12,
+   "name": "衝門",
+   "yomi": "しょうもん"
+  },
+  {
+   "code": "SP13",
+   "meridian": "SP",
+   "index": 13,
+   "name": "府舎",
+   "yomi": "ふしゃ"
+  },
+  {
+   "code": "SP14",
+   "meridian": "SP",
+   "index": 14,
+   "name": "腹結",
+   "yomi": "ふっけつ"
+  },
+  {
+   "code": "SP15",
+   "meridian": "SP",
+   "index": 15,
+   "name": "大横",
+   "yomi": "だいおう"
+  },
+  {
+   "code": "SP16",
+   "meridian": "SP",
+   "index": 16,
+   "name": "腹哀",
+   "yomi": "ふくあい"
+  },
+  {
+   "code": "SP17",
+   "meridian": "SP",
+   "index": 17,
+   "name": "食竇",
+   "yomi": "しょくとく"
+  },
+  {
+   "code": "SP18",
+   "meridian": "SP",
+   "index": 18,
+   "name": "天渓",
+   "yomi": "てんけい"
+  },
+  {
+   "code": "SP19",
+   "meridian": "SP",
+   "index": 19,
+   "name": "胸郷",
+   "yomi": "きょうきょう"
+  },
+  {
+   "code": "SP20",
+   "meridian": "SP",
+   "index": 20,
+   "name": "周栄",
+   "yomi": "しゅうえい"
+  },
+  {
+   "code": "SP21",
+   "meridian": "SP",
+   "index": 21,
+   "name": "大包",
+   "yomi": "だいほう"
+  },
+  {
+   "code": "HT1",
+   "meridian": "HT",
+   "index": 1,
+   "name": "極泉",
+   "yomi": "きょくせん"
+  },
+  {
+   "code": "HT2",
+   "meridian": "HT",
+   "index": 2,
+   "name": "青霊",
+   "yomi": "せいれい"
+  },
+  {
+   "code": "HT3",
+   "meridian": "HT",
+   "index": 3,
+   "name": "少海",
+   "yomi": "しょうかい"
+  },
+  {
+   "code": "HT4",
+   "meridian": "HT",
+   "index": 4,
+   "name": "霊道",
+   "yomi": "れいどう"
+  },
+  {
+   "code": "HT5",
+   "meridian": "HT",
+   "index": 5,
+   "name": "通里",
+   "yomi": "つうり"
+  },
+  {
+   "code": "HT6",
+   "meridian": "HT",
+   "index": 6,
+   "name": "陰郄",
+   "yomi": "いんげき"
+  },
+  {
+   "code": "HT7",
+   "meridian": "HT",
+   "index": 7,
+   "name": "神門",
+   "yomi": "しんもん"
+  },
+  {
+   "code": "HT8",
+   "meridian": "HT",
+   "index": 8,
+   "name": "少府",
+   "yomi": "しょうふ"
+  },
+  {
+   "code": "HT9",
+   "meridian": "HT",
+   "index": 9,
+   "name": "少衝",
+   "yomi": "しょうしょう"
+  },
+  {
+   "code": "SI1",
+   "meridian": "SI",
+   "index": 1,
+   "name": "少沢",
+   "yomi": "しょうたく"
+  },
+  {
+   "code": "SI2",
+   "meridian": "SI",
+   "index": 2,
+   "name": "前谷",
+   "yomi": "ぜんこく"
+  },
+  {
+   "code": "SI3",
+   "meridian": "SI",
+   "index": 3,
+   "name": "後渓",
+   "yomi": "こうけい"
+  },
+  {
+   "code": "SI4",
+   "meridian": "SI",
+   "index": 4,
+   "name": "腕骨",
+   "yomi": "わんこつ"
+  },
+  {
+   "code": "SI5",
+   "meridian": "SI",
+   "index": 5,
+   "name": "陽谷",
+   "yomi": "ようこく"
+  },
+  {
+   "code": "SI6",
+   "meridian": "SI",
+   "index": 6,
+   "name": "養老",
+   "yomi": "ようろう"
+  },
+  {
+   "code": "SI7",
+   "meridian": "SI",
+   "index": 7,
+   "name": "支正",
+   "yomi": "しせい"
+  },
+  {
+   "code": "SI8",
+   "meridian": "SI",
+   "index": 8,
+   "name": "小海",
+   "yomi": "しょうかい"
+  },
+  {
+   "code": "SI9",
+   "meridian": "SI",
+   "index": 9,
+   "name": "肩貞",
+   "yomi": "けんてい"
+  },
+  {
+   "code": "SI10",
+   "meridian": "SI",
+   "index": 10,
+   "name": "臑兪",
+   "yomi": "じゅゆ"
+  },
+  {
+   "code": "SI11",
+   "meridian": "SI",
+   "index": 11,
+   "name": "天宗",
+   "yomi": "てんそう"
+  },
+  {
+   "code": "SI12",
+   "meridian": "SI",
+   "index": 12,
+   "name": "秉風",
+   "yomi": "へいふう"
+  },
+  {
+   "code": "SI13",
+   "meridian": "SI",
+   "index": 13,
+   "name": "曲垣",
+   "yomi": "きょくえん"
+  },
+  {
+   "code": "SI14",
+   "meridian": "SI",
+   "index": 14,
+   "name": "肩外兪",
+   "yomi": "けんがいゆ"
+  },
+  {
+   "code": "SI15",
+   "meridian": "SI",
+   "index": 15,
+   "name": "肩中兪",
+   "yomi": "けんちゅうゆ"
+  },
+  {
+   "code": "SI16",
+   "meridian": "SI",
+   "index": 16,
+   "name": "天窓",
+   "yomi": "てんそう"
+  },
+  {
+   "code": "SI17",
+   "meridian": "SI",
+   "index": 17,
+   "name": "天容",
+   "yomi": "てんよう"
+  },
+  {
+   "code": "SI18",
+   "meridian": "SI",
+   "index": 18,
+   "name": "顴髎",
+   "yomi": "けんりょう"
+  },
+  {
+   "code": "SI19",
+   "meridian": "SI",
+   "index": 19,
+   "name": "聴宮",
+   "yomi": "ちょうきゅう"
+  },
+  {
+   "code": "BL1",
+   "meridian": "BL",
+   "index": 1,
+   "name": "睛明",
+   "yomi": "せいめい"
+  },
+  {
+   "code": "BL2",
+   "meridian": "BL",
+   "index": 2,
+   "name": "攅竹",
+   "yomi": "さんちく"
+  },
+  {
+   "code": "BL3",
+   "meridian": "BL",
+   "index": 3,
+   "name": "眉衝",
+   "yomi": "びしょう"
+  },
+  {
+   "code": "BL4",
+   "meridian": "BL",
+   "index": 4,
+   "name": "曲差",
+   "yomi": "きょくさ"
+  },
+  {
+   "code": "BL5",
+   "meridian": "BL",
+   "index": 5,
+   "name": "五処",
+   "yomi": "ごしょ"
+  },
+  {
+   "code": "BL6",
+   "meridian": "BL",
+   "index": 6,
+   "name": "承光",
+   "yomi": "しょうこう"
+  },
+  {
+   "code": "BL7",
+   "meridian": "BL",
+   "index": 7,
+   "name": "通天",
+   "yomi": "つうてん"
+  },
+  {
+   "code": "BL8",
+   "meridian": "BL",
+   "index": 8,
+   "name": "絡却",
+   "yomi": "らっきゃく"
+  },
+  {
+   "code": "BL9",
+   "meridian": "BL",
+   "index": 9,
+   "name": "玉枕",
+   "yomi": "ぎょくちん"
+  },
+  {
+   "code": "BL10",
+   "meridian": "BL",
+   "index": 10,
+   "name": "天柱",
+   "yomi": "てんちゅう"
+  },
+  {
+   "code": "BL11",
+   "meridian": "BL",
+   "index": 11,
+   "name": "大杼",
+   "yomi": "だいじょ"
+  },
+  {
+   "code": "BL12",
+   "meridian": "BL",
+   "index": 12,
+   "name": "風門",
+   "yomi": "ふうもん"
+  },
+  {
+   "code": "BL13",
+   "meridian": "BL",
+   "index": 13,
+   "name": "肺兪",
+   "yomi": "はいゆ"
+  },
+  {
+   "code": "BL14",
+   "meridian": "BL",
+   "index": 14,
+   "name": "厥陰兪",
+   "yomi": "けついんゆ"
+  },
+  {
+   "code": "BL15",
+   "meridian": "BL",
+   "index": 15,
+   "name": "心兪",
+   "yomi": "しんゆ"
+  },
+  {
+   "code": "BL16",
+   "meridian": "BL",
+   "index": 16,
+   "name": "督兪",
+   "yomi": "とくゆ"
+  },
+  {
+   "code": "BL17",
+   "meridian": "BL",
+   "index": 17,
+   "name": "膈兪",
+   "yomi": "かくゆ"
+  },
+  {
+   "code": "BL18",
+   "meridian": "BL",
+   "index": 18,
+   "name": "肝兪",
+   "yomi": "かんゆ"
+  },
+  {
+   "code": "BL19",
+   "meridian": "BL",
+   "index": 19,
+   "name": "胆兪",
+   "yomi": "たんゆ"
+  },
+  {
+   "code": "BL20",
+   "meridian": "BL",
+   "index": 20,
+   "name": "脾兪",
+   "yomi": "ひゆ"
+  },
+  {
+   "code": "BL21",
+   "meridian": "BL",
+   "index": 21,
+   "name": "胃兪",
+   "yomi": "いゆ"
+  },
+  {
+   "code": "BL22",
+   "meridian": "BL",
+   "index": 22,
+   "name": "三焦兪",
+   "yomi": "さんしょうゆ"
+  },
+  {
+   "code": "BL23",
+   "meridian": "BL",
+   "index": 23,
+   "name": "腎兪",
+   "yomi": "じんゆ"
+  },
+  {
+   "code": "BL24",
+   "meridian": "BL",
+   "index": 24,
+   "name": "気海兪",
+   "yomi": "きかいゆ"
+  },
+  {
+   "code": "BL25",
+   "meridian": "BL",
+   "index": 25,
+   "name": "大腸兪",
+   "yomi": "だいちょうゆ"
+  },
+  {
+   "code": "BL26",
+   "meridian": "BL",
+   "index": 26,
+   "name": "関元兪",
+   "yomi": "かんげんゆ"
+  },
+  {
+   "code": "BL27",
+   "meridian": "BL",
+   "index": 27,
+   "name": "小腸兪",
+   "yomi": "しょうちょうゆ"
+  },
+  {
+   "code": "BL28",
+   "meridian": "BL",
+   "index": 28,
+   "name": "膀胱兪",
+   "yomi": "ぼうこうゆ"
+  },
+  {
+   "code": "BL29",
+   "meridian": "BL",
+   "index": 29,
+   "name": "中膂兪",
+   "yomi": "ちゅうりょゆ"
+  },
+  {
+   "code": "BL30",
+   "meridian": "BL",
+   "index": 30,
+   "name": "白環兪",
+   "yomi": "はっかんゆ"
+  },
+  {
+   "code": "BL31",
+   "meridian": "BL",
+   "index": 31,
+   "name": "上髎",
+   "yomi": "じょうりょう"
+  },
+  {
+   "code": "BL32",
+   "meridian": "BL",
+   "index": 32,
+   "name": "次髎",
+   "yomi": "じりょう"
+  },
+  {
+   "code": "BL33",
+   "meridian": "BL",
+   "index": 33,
+   "name": "中髎",
+   "yomi": "ちゅうりょう"
+  },
+  {
+   "code": "BL34",
+   "meridian": "BL",
+   "index": 34,
+   "name": "下髎",
+   "yomi": "げりょう"
+  },
+  {
+   "code": "BL35",
+   "meridian": "BL",
+   "index": 35,
+   "name": "会陽",
+   "yomi": "えよう"
+  },
+  {
+   "code": "BL36",
+   "meridian": "BL",
+   "index": 36,
+   "name": "承扶",
+   "yomi": "しょうふ"
+  },
+  {
+   "code": "BL37",
+   "meridian": "BL",
+   "index": 37,
+   "name": "殷門",
+   "yomi": "いんもん"
+  },
+  {
+   "code": "BL38",
+   "meridian": "BL",
+   "index": 38,
+   "name": "浮郄",
+   "yomi": "ふげき"
+  },
+  {
+   "code": "BL39",
+   "meridian": "BL",
+   "index": 39,
+   "name": "委陽",
+   "yomi": "いよう"
+  },
+  {
+   "code": "BL40",
+   "meridian": "BL",
+   "index": 40,
+   "name": "委中",
+   "yomi": "いちゅう"
+  },
+  {
+   "code": "BL41",
+   "meridian": "BL",
+   "index": 41,
+   "name": "附分",
+   "yomi": "ふぶん"
+  },
+  {
+   "code": "BL42",
+   "meridian": "BL",
+   "index": 42,
+   "name": "魄戸",
+   "yomi": "はっこ"
+  },
+  {
+   "code": "BL43",
+   "meridian": "BL",
+   "index": 43,
+   "name": "膏肓",
+   "yomi": "こうこう"
+  },
+  {
+   "code": "BL44",
+   "meridian": "BL",
+   "index": 44,
+   "name": "神堂",
+   "yomi": "しんどう"
+  },
+  {
+   "code": "BL45",
+   "meridian": "BL",
+   "index": 45,
+   "name": "譩譆",
+   "yomi": "いき"
+  },
+  {
+   "code": "BL46",
+   "meridian": "BL",
+   "index": 46,
+   "name": "膈関",
+   "yomi": "かくかん"
+  },
+  {
+   "code": "BL47",
+   "meridian": "BL",
+   "index": 47,
+   "name": "魂門",
+   "yomi": "こんもん"
+  },
+  {
+   "code": "BL48",
+   "meridian": "BL",
+   "index": 48,
+   "name": "陽綱",
+   "yomi": "ようこう"
+  },
+  {
+   "code": "BL49",
+   "meridian": "BL",
+   "index": 49,
+   "name": "意舎",
+   "yomi": "いしゃ"
+  },
+  {
+   "code": "BL50",
+   "meridian": "BL",
+   "index": 50,
+   "name": "胃倉",
+   "yomi": "いそう"
+  },
+  {
+   "code": "BL51",
+   "meridian": "BL",
+   "index": 51,
+   "name": "肓門",
+   "yomi": "こうもん"
+  },
+  {
+   "code": "BL52",
+   "meridian": "BL",
+   "index": 52,
+   "name": "志室",
+   "yomi": "ししつ"
+  },
+  {
+   "code": "BL53",
+   "meridian": "BL",
+   "index": 53,
+   "name": "胞肓",
+   "yomi": "ほうこう"
+  },
+  {
+   "code": "BL54",
+   "meridian": "BL",
+   "index": 54,
+   "name": "秩辺",
+   "yomi": "ちっぺん"
+  },
+  {
+   "code": "BL55",
+   "meridian": "BL",
+   "index": 55,
+   "name": "合陽",
+   "yomi": "ごうよう"
+  },
+  {
+   "code": "BL56",
+   "meridian": "BL",
+   "index": 56,
+   "name": "承筋",
+   "yomi": "しょうきん"
+  },
+  {
+   "code": "BL57",
+   "meridian": "BL",
+   "index": 57,
+   "name": "承山",
+   "yomi": "しょうざん"
+  },
+  {
+   "code": "BL58",
+   "meridian": "BL",
+   "index": 58,
+   "name": "飛揚",
+   "yomi": "ひよう"
+  },
+  {
+   "code": "BL59",
+   "meridian": "BL",
+   "index": 59,
+   "name": "跗陽",
+   "yomi": "ふよう"
+  },
+  {
+   "code": "BL60",
+   "meridian": "BL",
+   "index": 60,
+   "name": "崑崙",
+   "yomi": "こんろん"
+  },
+  {
+   "code": "BL61",
+   "meridian": "BL",
+   "index": 61,
+   "name": "僕参",
+   "yomi": "ぼくしん"
+  },
+  {
+   "code": "BL62",
+   "meridian": "BL",
+   "index": 62,
+   "name": "申脈",
+   "yomi": "しんみゃく"
+  },
+  {
+   "code": "BL63",
+   "meridian": "BL",
+   "index": 63,
+   "name": "金門",
+   "yomi": "きんもん"
+  },
+  {
+   "code": "BL64",
+   "meridian": "BL",
+   "index": 64,
+   "name": "京骨",
+   "yomi": "けいこつ"
+  },
+  {
+   "code": "BL65",
+   "meridian": "BL",
+   "index": 65,
+   "name": "束骨",
+   "yomi": "そっこつ"
+  },
+  {
+   "code": "BL66",
+   "meridian": "BL",
+   "index": 66,
+   "name": "足通谷",
+   "yomi": "あしつうこく"
+  },
+  {
+   "code": "BL67",
+   "meridian": "BL",
+   "index": 67,
+   "name": "至陰",
+   "yomi": "しいん"
+  },
+  {
+   "code": "KI1",
+   "meridian": "KI",
+   "index": 1,
+   "name": "湧泉",
+   "yomi": "ゆうせん"
+  },
+  {
+   "code": "KI2",
+   "meridian": "KI",
+   "index": 2,
+   "name": "然谷",
+   "yomi": "ねんこく"
+  },
+  {
+   "code": "KI3",
+   "meridian": "KI",
+   "index": 3,
+   "name": "太渓",
+   "yomi": "たいけい"
+  },
+  {
+   "code": "KI4",
+   "meridian": "KI",
+   "index": 4,
+   "name": "大鍾",
+   "yomi": "だいしょう"
+  },
+  {
+   "code": "KI5",
+   "meridian": "KI",
+   "index": 5,
+   "name": "水泉",
+   "yomi": "すいせん"
+  },
+  {
+   "code": "KI6",
+   "meridian": "KI",
+   "index": 6,
+   "name": "照海",
+   "yomi": "しょうかい"
+  },
+  {
+   "code": "KI7",
+   "meridian": "KI",
+   "index": 7,
+   "name": "復溜",
+   "yomi": "ふくりゅう"
+  },
+  {
+   "code": "KI8",
+   "meridian": "KI",
+   "index": 8,
+   "name": "交信",
+   "yomi": "こうしん"
+  },
+  {
+   "code": "KI9",
+   "meridian": "KI",
+   "index": 9,
+   "name": "築賓",
+   "yomi": "ちくひん"
+  },
+  {
+   "code": "KI10",
+   "meridian": "KI",
+   "index": 10,
+   "name": "陰谷",
+   "yomi": "いんこく"
+  },
+  {
+   "code": "KI11",
+   "meridian": "KI",
+   "index": 11,
+   "name": "横骨",
+   "yomi": "おうこつ"
+  },
+  {
+   "code": "KI12",
+   "meridian": "KI",
+   "index": 12,
+   "name": "大赫",
+   "yomi": "だいかく"
+  },
+  {
+   "code": "KI13",
+   "meridian": "KI",
+   "index": 13,
+   "name": "気穴",
+   "yomi": "きけつ"
+  },
+  {
+   "code": "KI14",
+   "meridian": "KI",
+   "index": 14,
+   "name": "四満",
+   "yomi": "しまん"
+  },
+  {
+   "code": "KI15",
+   "meridian": "KI",
+   "index": 15,
+   "name": "中注",
+   "yomi": "ちゅうちゅう"
+  },
+  {
+   "code": "KI16",
+   "meridian": "KI",
+   "index": 16,
+   "name": "肓兪",
+   "yomi": "こうゆ"
+  },
+  {
+   "code": "KI17",
+   "meridian": "KI",
+   "index": 17,
+   "name": "商曲",
+   "yomi": "しょうきょく"
+  },
+  {
+   "code": "KI18",
+   "meridian": "KI",
+   "index": 18,
+   "name": "石関",
+   "yomi": "せきかん"
+  },
+  {
+   "code": "KI19",
+   "meridian": "KI",
+   "index": 19,
+   "name": "陰都",
+   "yomi": "いんと"
+  },
+  {
+   "code": "KI20",
+   "meridian": "KI",
+   "index": 20,
+   "name": "腹通谷",
+   "yomi": "はらつうこく"
+  },
+  {
+   "code": "KI21",
+   "meridian": "KI",
+   "index": 21,
+   "name": "幽門",
+   "yomi": "ゆうもん"
+  },
+  {
+   "code": "KI22",
+   "meridian": "KI",
+   "index": 22,
+   "name": "歩廊",
+   "yomi": "ほろう"
+  },
+  {
+   "code": "KI23",
+   "meridian": "KI",
+   "index": 23,
+   "name": "神封",
+   "yomi": "しんぽう"
+  },
+  {
+   "code": "KI24",
+   "meridian": "KI",
+   "index": 24,
+   "name": "霊墟",
+   "yomi": "れいきょ"
+  },
+  {
+   "code": "KI25",
+   "meridian": "KI",
+   "index": 25,
+   "name": "神蔵",
+   "yomi": "しんぞう"
+  },
+  {
+   "code": "KI26",
+   "meridian": "KI",
+   "index": 26,
+   "name": "彧中",
+   "yomi": "いくちゅう"
+  },
+  {
+   "code": "KI27",
+   "meridian": "KI",
+   "index": 27,
+   "name": "兪府",
+   "yomi": "ゆふ"
+  },
+  {
+   "code": "PC1",
+   "meridian": "PC",
+   "index": 1,
+   "name": "天池",
+   "yomi": "てんち"
+  },
+  {
+   "code": "PC2",
+   "meridian": "PC",
+   "index": 2,
+   "name": "天泉",
+   "yomi": "てんせん"
+  },
+  {
+   "code": "PC3",
+   "meridian": "PC",
+   "index": 3,
+   "name": "曲沢",
+   "yomi": "きょくたく"
+  },
+  {
+   "code": "PC4",
+   "meridian": "PC",
+   "index": 4,
+   "name": "郄門",
+   "yomi": "げきもん"
+  },
+  {
+   "code": "PC5",
+   "meridian": "PC",
+   "index": 5,
+   "name": "間使",
+   "yomi": "かんし"
+  },
+  {
+   "code": "PC6",
+   "meridian": "PC",
+   "index": 6,
+   "name": "内関",
+   "yomi": "ないかん"
+  },
+  {
+   "code": "PC7",
+   "meridian": "PC",
+   "index": 7,
+   "name": "大陵",
+   "yomi": "だいりょう"
+  },
+  {
+   "code": "PC8",
+   "meridian": "PC",
+   "index": 8,
+   "name": "労宮",
+   "yomi": "ろうきゅう"
+  },
+  {
+   "code": "PC9",
+   "meridian": "PC",
+   "index": 9,
+   "name": "中衝",
+   "yomi": "ちゅうしょう"
+  },
+  {
+   "code": "TE1",
+   "meridian": "TE",
+   "index": 1,
+   "name": "関衝",
+   "yomi": "かんしょう"
+  },
+  {
+   "code": "TE2",
+   "meridian": "TE",
+   "index": 2,
+   "name": "液門",
+   "yomi": "えきもん"
+  },
+  {
+   "code": "TE3",
+   "meridian": "TE",
+   "index": 3,
+   "name": "中渚",
+   "yomi": "ちゅうしょ"
+  },
+  {
+   "code": "TE4",
+   "meridian": "TE",
+   "index": 4,
+   "name": "陽池",
+   "yomi": "ようち"
+  },
+  {
+   "code": "TE5",
+   "meridian": "TE",
+   "index": 5,
+   "name": "外関",
+   "yomi": "がいかん"
+  },
+  {
+   "code": "TE6",
+   "meridian": "TE",
+   "index": 6,
+   "name": "支溝",
+   "yomi": "しこう"
+  },
+  {
+   "code": "TE7",
+   "meridian": "TE",
+   "index": 7,
+   "name": "会宗",
+   "yomi": "えそう"
+  },
+  {
+   "code": "TE8",
+   "meridian": "TE",
+   "index": 8,
+   "name": "三陽絡",
+   "yomi": "さんようらく"
+  },
+  {
+   "code": "TE9",
+   "meridian": "TE",
+   "index": 9,
+   "name": "四瀆",
+   "yomi": "しとく"
+  },
+  {
+   "code": "TE10",
+   "meridian": "TE",
+   "index": 10,
+   "name": "天井",
+   "yomi": "てんせい"
+  },
+  {
+   "code": "TE11",
+   "meridian": "TE",
+   "index": 11,
+   "name": "清冷淵",
+   "yomi": "せいれいえん"
+  },
+  {
+   "code": "TE12",
+   "meridian": "TE",
+   "index": 12,
+   "name": "消濼",
+   "yomi": "しょうれき"
+  },
+  {
+   "code": "TE13",
+   "meridian": "TE",
+   "index": 13,
+   "name": "臑会",
+   "yomi": "じゅえ"
+  },
+  {
+   "code": "TE14",
+   "meridian": "TE",
+   "index": 14,
+   "name": "肩髎",
+   "yomi": "けんりょう"
+  },
+  {
+   "code": "TE15",
+   "meridian": "TE",
+   "index": 15,
+   "name": "天髎",
+   "yomi": "てんりょう"
+  },
+  {
+   "code": "TE16",
+   "meridian": "TE",
+   "index": 16,
+   "name": "天牖",
+   "yomi": "てんゆう"
+  },
+  {
+   "code": "TE17",
+   "meridian": "TE",
+   "index": 17,
+   "name": "翳風",
+   "yomi": "えいふう"
+  },
+  {
+   "code": "TE18",
+   "meridian": "TE",
+   "index": 18,
+   "name": "瘈脈",
+   "yomi": "けいみゃく"
+  },
+  {
+   "code": "TE19",
+   "meridian": "TE",
+   "index": 19,
+   "name": "顱息",
+   "yomi": "ろそく"
+  },
+  {
+   "code": "TE20",
+   "meridian": "TE",
+   "index": 20,
+   "name": "角孫",
+   "yomi": "かくそん"
+  },
+  {
+   "code": "TE21",
+   "meridian": "TE",
+   "index": 21,
+   "name": "耳門",
+   "yomi": "じもん"
+  },
+  {
+   "code": "TE22",
+   "meridian": "TE",
+   "index": 22,
+   "name": "和髎",
+   "yomi": "わりょう"
+  },
+  {
+   "code": "TE23",
+   "meridian": "TE",
+   "index": 23,
+   "name": "糸竹空",
+   "yomi": "しちくくう"
+  },
+  {
+   "code": "GB1",
+   "meridian": "GB",
+   "index": 1,
+   "name": "瞳子髎",
+   "yomi": "どうしりょう"
+  },
+  {
+   "code": "GB2",
+   "meridian": "GB",
+   "index": 2,
+   "name": "聴会",
+   "yomi": "ちょうえ"
+  },
+  {
+   "code": "GB3",
+   "meridian": "GB",
+   "index": 3,
+   "name": "上関",
+   "yomi": "じょうかん"
+  },
+  {
+   "code": "GB4",
+   "meridian": "GB",
+   "index": 4,
+   "name": "頷厭",
+   "yomi": "がんえん"
+  },
+  {
+   "code": "GB5",
+   "meridian": "GB",
+   "index": 5,
+   "name": "懸顱",
+   "yomi": "けんろ"
+  },
+  {
+   "code": "GB6",
+   "meridian": "GB",
+   "index": 6,
+   "name": "懸釐",
+   "yomi": "けんり"
+  },
+  {
+   "code": "GB7",
+   "meridian": "GB",
+   "index": 7,
+   "name": "曲鬢",
+   "yomi": "きょくびん"
+  },
+  {
+   "code": "GB8",
+   "meridian": "GB",
+   "index": 8,
+   "name": "率谷",
+   "yomi": "そっこく"
+  },
+  {
+   "code": "GB9",
+   "meridian": "GB",
+   "index": 9,
+   "name": "天衝",
+   "yomi": "てんしょう"
+  },
+  {
+   "code": "GB10",
+   "meridian": "GB",
+   "index": 10,
+   "name": "浮白",
+   "yomi": "ふはく"
+  },
+  {
+   "code": "GB11",
+   "meridian": "GB",
+   "index": 11,
+   "name": "頭竅陰",
+   "yomi": "あたまきょういん"
+  },
+  {
+   "code": "GB12",
+   "meridian": "GB",
+   "index": 12,
+   "name": "完骨",
+   "yomi": "かんこつ"
+  },
+  {
+   "code": "GB13",
+   "meridian": "GB",
+   "index": 13,
+   "name": "本神",
+   "yomi": "ほんじん"
+  },
+  {
+   "code": "GB14",
+   "meridian": "GB",
+   "index": 14,
+   "name": "陽白",
+   "yomi": "ようはく"
+  },
+  {
+   "code": "GB15",
+   "meridian": "GB",
+   "index": 15,
+   "name": "頭臨泣",
+   "yomi": "あたまりんきゅう"
+  },
+  {
+   "code": "GB16",
+   "meridian": "GB",
+   "index": 16,
+   "name": "目窓",
+   "yomi": "もくそう"
+  },
+  {
+   "code": "GB17",
+   "meridian": "GB",
+   "index": 17,
+   "name": "正営",
+   "yomi": "しょうえい"
+  },
+  {
+   "code": "GB18",
+   "meridian": "GB",
+   "index": 18,
+   "name": "承霊",
+   "yomi": "しょうれい"
+  },
+  {
+   "code": "GB19",
+   "meridian": "GB",
+   "index": 19,
+   "name": "脳空",
+   "yomi": "のうくう"
+  },
+  {
+   "code": "GB20",
+   "meridian": "GB",
+   "index": 20,
+   "name": "風池",
+   "yomi": "ふうち"
+  },
+  {
+   "code": "GB21",
+   "meridian": "GB",
+   "index": 21,
+   "name": "肩井",
+   "yomi": "けんせい"
+  },
+  {
+   "code": "GB22",
+   "meridian": "GB",
+   "index": 22,
+   "name": "淵腋",
+   "yomi": "えんえき"
+  },
+  {
+   "code": "GB23",
+   "meridian": "GB",
+   "index": 23,
+   "name": "輒筋",
+   "yomi": "ちょうきん"
+  },
+  {
+   "code": "GB24",
+   "meridian": "GB",
+   "index": 24,
+   "name": "日月",
+   "yomi": "じつげつ"
+  },
+  {
+   "code": "GB25",
+   "meridian": "GB",
+   "index": 25,
+   "name": "京門",
+   "yomi": "けいもん"
+  },
+  {
+   "code": "GB26",
+   "meridian": "GB",
+   "index": 26,
+   "name": "帯脈",
+   "yomi": "たいみゃく"
+  },
+  {
+   "code": "GB27",
+   "meridian": "GB",
+   "index": 27,
+   "name": "五枢",
+   "yomi": "ごすう"
+  },
+  {
+   "code": "GB28",
+   "meridian": "GB",
+   "index": 28,
+   "name": "維道",
+   "yomi": "いどう"
+  },
+  {
+   "code": "GB29",
+   "meridian": "GB",
+   "index": 29,
+   "name": "居髎",
+   "yomi": "きょりょう"
+  },
+  {
+   "code": "GB30",
+   "meridian": "GB",
+   "index": 30,
+   "name": "環跳",
+   "yomi": "かんちょう"
+  },
+  {
+   "code": "GB31",
+   "meridian": "GB",
+   "index": 31,
+   "name": "風市",
+   "yomi": "ふうし"
+  },
+  {
+   "code": "GB32",
+   "meridian": "GB",
+   "index": 32,
+   "name": "中瀆",
+   "yomi": "ちゅうとく"
+  },
+  {
+   "code": "GB33",
+   "meridian": "GB",
+   "index": 33,
+   "name": "膝陽関",
+   "yomi": "ひざようかん"
+  },
+  {
+   "code": "GB34",
+   "meridian": "GB",
+   "index": 34,
+   "name": "陽陵泉",
+   "yomi": "ようりょうせん"
+  },
+  {
+   "code": "GB35",
+   "meridian": "GB",
+   "index": 35,
+   "name": "陽交",
+   "yomi": "ようこう"
+  },
+  {
+   "code": "GB36",
+   "meridian": "GB",
+   "index": 36,
+   "name": "外丘",
+   "yomi": "がいきゅう"
+  },
+  {
+   "code": "GB37",
+   "meridian": "GB",
+   "index": 37,
+   "name": "光明",
+   "yomi": "こうめい"
+  },
+  {
+   "code": "GB38",
+   "meridian": "GB",
+   "index": 38,
+   "name": "陽輔",
+   "yomi": "ようほ"
+  },
+  {
+   "code": "GB39",
+   "meridian": "GB",
+   "index": 39,
+   "name": "懸鍾",
+   "yomi": "けんしょう"
+  },
+  {
+   "code": "GB40",
+   "meridian": "GB",
+   "index": 40,
+   "name": "丘墟",
+   "yomi": "きゅうきょ"
+  },
+  {
+   "code": "GB41",
+   "meridian": "GB",
+   "index": 41,
+   "name": "足臨泣",
+   "yomi": "あしりんきゅう"
+  },
+  {
+   "code": "GB42",
+   "meridian": "GB",
+   "index": 42,
+   "name": "地五会",
+   "yomi": "ちごえ"
+  },
+  {
+   "code": "GB43",
+   "meridian": "GB",
+   "index": 43,
+   "name": "侠渓",
+   "yomi": "きょうけい"
+  },
+  {
+   "code": "GB44",
+   "meridian": "GB",
+   "index": 44,
+   "name": "足竅陰",
+   "yomi": "あしきょういん"
+  },
+  {
+   "code": "LR1",
+   "meridian": "LR",
+   "index": 1,
+   "name": "大敦",
+   "yomi": "だいとん"
+  },
+  {
+   "code": "LR2",
+   "meridian": "LR",
+   "index": 2,
+   "name": "行間",
+   "yomi": "こうかん"
+  },
+  {
+   "code": "LR3",
+   "meridian": "LR",
+   "index": 3,
+   "name": "太衝",
+   "yomi": "たいしょう"
+  },
+  {
+   "code": "LR4",
+   "meridian": "LR",
+   "index": 4,
+   "name": "中封",
+   "yomi": "ちゅうほう"
+  },
+  {
+   "code": "LR5",
+   "meridian": "LR",
+   "index": 5,
+   "name": "蠡溝",
+   "yomi": "れいこう"
+  },
+  {
+   "code": "LR6",
+   "meridian": "LR",
+   "index": 6,
+   "name": "中都",
+   "yomi": "ちゅうと"
+  },
+  {
+   "code": "LR7",
+   "meridian": "LR",
+   "index": 7,
+   "name": "膝関",
+   "yomi": "しつかん"
+  },
+  {
+   "code": "LR8",
+   "meridian": "LR",
+   "index": 8,
+   "name": "曲泉",
+   "yomi": "きょくせん"
+  },
+  {
+   "code": "LR9",
+   "meridian": "LR",
+   "index": 9,
+   "name": "陰包",
+   "yomi": "いんぽう"
+  },
+  {
+   "code": "LR10",
+   "meridian": "LR",
+   "index": 10,
+   "name": "足五里",
+   "yomi": "あしごり"
+  },
+  {
+   "code": "LR11",
+   "meridian": "LR",
+   "index": 11,
+   "name": "陰廉",
+   "yomi": "いんれん"
+  },
+  {
+   "code": "LR12",
+   "meridian": "LR",
+   "index": 12,
+   "name": "急脈",
+   "yomi": "きゅうみゃく"
+  },
+  {
+   "code": "LR13",
+   "meridian": "LR",
+   "index": 13,
+   "name": "章門",
+   "yomi": "しょうもん"
+  },
+  {
+   "code": "LR14",
+   "meridian": "LR",
+   "index": 14,
+   "name": "期門",
+   "yomi": "きもん"
+  },
+  {
+   "code": "GV1",
+   "meridian": "GV",
+   "index": 1,
+   "name": "長強",
+   "yomi": "ちょうきょう"
+  },
+  {
+   "code": "GV2",
+   "meridian": "GV",
+   "index": 2,
+   "name": "腰兪",
+   "yomi": "ようゆ"
+  },
+  {
+   "code": "GV3",
+   "meridian": "GV",
+   "index": 3,
+   "name": "腰陽関",
+   "yomi": "こしようかん"
+  },
+  {
+   "code": "GV4",
+   "meridian": "GV",
+   "index": 4,
+   "name": "命門",
+   "yomi": "めいもん"
+  },
+  {
+   "code": "GV5",
+   "meridian": "GV",
+   "index": 5,
+   "name": "懸枢",
+   "yomi": "けんすう"
+  },
+  {
+   "code": "GV6",
+   "meridian": "GV",
+   "index": 6,
+   "name": "脊中",
+   "yomi": "せきちゅう"
+  },
+  {
+   "code": "GV7",
+   "meridian": "GV",
+   "index": 7,
+   "name": "中枢",
+   "yomi": "ちゅうすう"
+  },
+  {
+   "code": "GV8",
+   "meridian": "GV",
+   "index": 8,
+   "name": "筋縮",
+   "yomi": "きんしゅく"
+  },
+  {
+   "code": "GV9",
+   "meridian": "GV",
+   "index": 9,
+   "name": "至陽",
+   "yomi": "しよう"
+  },
+  {
+   "code": "GV10",
+   "meridian": "GV",
+   "index": 10,
+   "name": "霊台",
+   "yomi": "れいだい"
+  },
+  {
+   "code": "GV11",
+   "meridian": "GV",
+   "index": 11,
+   "name": "神道",
+   "yomi": "しんどう"
+  },
+  {
+   "code": "GV12",
+   "meridian": "GV",
+   "index": 12,
+   "name": "身柱",
+   "yomi": "しんちゅう"
+  },
+  {
+   "code": "GV13",
+   "meridian": "GV",
+   "index": 13,
+   "name": "陶道",
+   "yomi": "とうどう"
+  },
+  {
+   "code": "GV14",
+   "meridian": "GV",
+   "index": 14,
+   "name": "大椎",
+   "yomi": "だいつい"
+  },
+  {
+   "code": "GV15",
+   "meridian": "GV",
+   "index": 15,
+   "name": "瘂門",
+   "yomi": "あもん"
+  },
+  {
+   "code": "GV16",
+   "meridian": "GV",
+   "index": 16,
+   "name": "風府",
+   "yomi": "ふうふ"
+  },
+  {
+   "code": "GV17",
+   "meridian": "GV",
+   "index": 17,
+   "name": "脳戸",
+   "yomi": "のうこ"
+  },
+  {
+   "code": "GV18",
+   "meridian": "GV",
+   "index": 18,
+   "name": "強間",
+   "yomi": "きょうかん"
+  },
+  {
+   "code": "GV19",
+   "meridian": "GV",
+   "index": 19,
+   "name": "後頂",
+   "yomi": "ごちょう"
+  },
+  {
+   "code": "GV20",
+   "meridian": "GV",
+   "index": 20,
+   "name": "百会",
+   "yomi": "ひゃくえ"
+  },
+  {
+   "code": "GV21",
+   "meridian": "GV",
+   "index": 21,
+   "name": "前頂",
+   "yomi": "ぜんちょう"
+  },
+  {
+   "code": "GV22",
+   "meridian": "GV",
+   "index": 22,
+   "name": "顖会",
+   "yomi": "しんえ"
+  },
+  {
+   "code": "GV23",
+   "meridian": "GV",
+   "index": 23,
+   "name": "上星",
+   "yomi": "じょうせい"
+  },
+  {
+   "code": "GV24",
+   "meridian": "GV",
+   "index": 24,
+   "name": "神庭",
+   "yomi": "しんてい"
+  },
+  {
+   "code": "GV25",
+   "meridian": "GV",
+   "index": 25,
+   "name": "素髎",
+   "yomi": "そりょう"
+  },
+  {
+   "code": "GV26",
+   "meridian": "GV",
+   "index": 26,
+   "name": "水溝",
+   "yomi": "すいこう"
+  },
+  {
+   "code": "GV27",
+   "meridian": "GV",
+   "index": 27,
+   "name": "兌端",
+   "yomi": "だたん"
+  },
+  {
+   "code": "GV28",
+   "meridian": "GV",
+   "index": 28,
+   "name": "齦交",
+   "yomi": "ぎんこう"
+  },
+  {
+   "code": "CV1",
+   "meridian": "CV",
+   "index": 1,
+   "name": "会陰",
+   "yomi": "えいん"
+  },
+  {
+   "code": "CV2",
+   "meridian": "CV",
+   "index": 2,
+   "name": "曲骨",
+   "yomi": "きょっこつ"
+  },
+  {
+   "code": "CV3",
+   "meridian": "CV",
+   "index": 3,
+   "name": "中極",
+   "yomi": "ちゅうきょく"
+  },
+  {
+   "code": "CV4",
+   "meridian": "CV",
+   "index": 4,
+   "name": "関元",
+   "yomi": "かんげん"
+  },
+  {
+   "code": "CV5",
+   "meridian": "CV",
+   "index": 5,
+   "name": "石門",
+   "yomi": "せきもん"
+  },
+  {
+   "code": "CV6",
+   "meridian": "CV",
+   "index": 6,
+   "name": "気海",
+   "yomi": "きかい"
+  },
+  {
+   "code": "CV7",
+   "meridian": "CV",
+   "index": 7,
+   "name": "陰交",
+   "yomi": "いんこう"
+  },
+  {
+   "code": "CV8",
+   "meridian": "CV",
+   "index": 8,
+   "name": "神闕",
+   "yomi": "しんけつ"
+  },
+  {
+   "code": "CV9",
+   "meridian": "CV",
+   "index": 9,
+   "name": "水分",
+   "yomi": "すいぶん"
+  },
+  {
+   "code": "CV10",
+   "meridian": "CV",
+   "index": 10,
+   "name": "下脘",
+   "yomi": "げかん"
+  },
+  {
+   "code": "CV11",
+   "meridian": "CV",
+   "index": 11,
+   "name": "建里",
+   "yomi": "けんり"
+  },
+  {
+   "code": "CV12",
+   "meridian": "CV",
+   "index": 12,
+   "name": "中脘",
+   "yomi": "ちゅうかん"
+  },
+  {
+   "code": "CV13",
+   "meridian": "CV",
+   "index": 13,
+   "name": "上脘",
+   "yomi": "じょうかん"
+  },
+  {
+   "code": "CV14",
+   "meridian": "CV",
+   "index": 14,
+   "name": "巨闕",
+   "yomi": "こけつ"
+  },
+  {
+   "code": "CV15",
+   "meridian": "CV",
+   "index": 15,
+   "name": "鳩尾",
+   "yomi": "きゅうび"
+  },
+  {
+   "code": "CV16",
+   "meridian": "CV",
+   "index": 16,
+   "name": "中庭",
+   "yomi": "ちゅうてい"
+  },
+  {
+   "code": "CV17",
+   "meridian": "CV",
+   "index": 17,
+   "name": "膻中",
+   "yomi": "だんちゅう"
+  },
+  {
+   "code": "CV18",
+   "meridian": "CV",
+   "index": 18,
+   "name": "玉堂",
+   "yomi": "ぎょくどう"
+  },
+  {
+   "code": "CV19",
+   "meridian": "CV",
+   "index": 19,
+   "name": "紫宮",
+   "yomi": "しきゅう"
+  },
+  {
+   "code": "CV20",
+   "meridian": "CV",
+   "index": 20,
+   "name": "華蓋",
+   "yomi": "かがい"
+  },
+  {
+   "code": "CV21",
+   "meridian": "CV",
+   "index": 21,
+   "name": "璇璣",
+   "yomi": "せんき"
+  },
+  {
+   "code": "CV22",
+   "meridian": "CV",
+   "index": 22,
+   "name": "天突",
+   "yomi": "てんとつ"
+  },
+  {
+   "code": "CV23",
+   "meridian": "CV",
+   "index": 23,
+   "name": "廉泉",
+   "yomi": "れんせん"
+  },
+  {
+   "code": "CV24",
+   "meridian": "CV",
+   "index": 24,
+   "name": "承漿",
+   "yomi": "しょうしょう"
+  }
+ ]
+}

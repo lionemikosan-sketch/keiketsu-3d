@@ -1,0 +1,418 @@
+{
+ "note": "骨度の物差し。骨度は経絡に沿って測るものではなく、骨指標（または体表の目印）から骨指標までをまっすぐ結ぶ。端の目印の決め方は landmarks の rule に書いた。骨指標は Z-Anatomy の骨のモデルから決まった規則で計算し、その真上の皮膚の点を端にする（推測で置かない）。体表の目印（髪際・乳頭・臍・横紋）は、その場所を示す既存の点を使う。名前と決め方は監修待ち。寸数は WHO 2008 の骨度（Acu361 の rulers.json と同じ）。 2026-11-30 に経絡経穴概論の表1-2（骨度法）と体表指標に合わせた（名前、肩甲棘内端縁、内果尖・外果尖・大転子頂点の決め方、中指尖〜手関節横紋と足指〜踵を追加）。",
+ "status": "監修待ち",
+ "regions": {
+  "head": "頭部",
+  "trunk": "胸腹部",
+  "back": "背部",
+  "arm": "上肢",
+  "leg": "下肢"
+ },
+ "landmarks": {
+  "ant_hairline": {
+   "name": "前髪際中点",
+   "rule": {
+    "type": "acu361",
+    "id": "anterior_hairline_mid"
+   },
+   "how": "Acu361 の目印（督脈の穴の並びから前髪際の位置を求めたもの）"
+  },
+  "post_hairline": {
+   "name": "後髪際中点",
+   "rule": {
+    "type": "acu361",
+    "id": "posterior_hairline_mid"
+   },
+   "how": "Acu361 の目印"
+  },
+  "glabella": {
+   "name": "眉間",
+   "rule": {
+    "type": "acu361",
+    "id": "glabella"
+   },
+   "how": "Acu361 の目印"
+  },
+  "frontal_corner": {
+   "name": "額角髪際",
+   "rule": {
+    "type": "point",
+    "code": "ST8"
+   },
+   "how": "額角髪際にある頭維の点"
+  },
+  "mastoid": {
+   "name": "乳様突起",
+   "rule": {
+    "type": "acu361",
+    "id": "mastoid_tip"
+   },
+   "how": "Acu361 の目印（乳様突起の先端）"
+  },
+  "jugular_notch": {
+   "name": "頸切痕",
+   "rule": {
+    "type": "bone",
+    "node": "Manubrium of sternum",
+    "pick": "top_mid"
+   },
+   "how": "胸骨柄の正中でいちばん上の点"
+  },
+  "xiphisternal": {
+   "name": "胸骨体下端",
+   "rule": {
+    "type": "bone",
+    "node": "Body of sternum",
+    "pick": "bottom_mid"
+   },
+   "how": "胸骨体の正中でいちばん下の点"
+  },
+  "navel": {
+   "name": "臍中央",
+   "rule": {
+    "type": "point",
+    "code": "CV8"
+   },
+   "how": "臍の中央にある神闕の点"
+  },
+  "pubic_top": {
+   "name": "恥骨結合上縁",
+   "rule": {
+    "type": "bone",
+    "node": "Hip bone",
+    "pick": "pubic_top"
+   },
+   "how": "左右の寛骨のうち正中から 20 mm 以内の部分（恥骨結合）でいちばん上の点"
+  },
+  "nipple": {
+   "name": "乳頭",
+   "rule": {
+    "type": "point",
+    "code": "ST17"
+   },
+   "how": "乳頭の中央にある乳中の点"
+  },
+  "scapula_medial": {
+   "name": "肩甲棘内端縁",
+   "rule": {
+    "type": "bone",
+    "node": "Scapula",
+    "pick": "medial_at_level",
+    "level_code": "GV12"
+   },
+   "how": "肩甲棘内端の高さ（教科書の体表指標：第3胸椎棘突起の高さ。身柱 GV12 の高さで代える）で、肩甲骨のいちばん内側の点"
+  },
+  "axillary_fold": {
+   "name": "腋窩横紋前端",
+   "rule": {
+    "type": "acu361",
+    "id": "ant_axillary_fold"
+   },
+   "how": "Acu361 の目印"
+  },
+  "cubital_crease": {
+   "name": "肘窩",
+   "rule": {
+    "type": "mid",
+    "codes": [
+     "LI11",
+     "HT3"
+    ]
+   },
+   "how": "肘窩横紋の外側端（曲池）と内側端（少海）の中点を皮膚に戻した点"
+  },
+  "wrist_crease": {
+   "name": "手関節横紋",
+   "rule": {
+    "type": "mid",
+    "codes": [
+     "LU9",
+     "HT7"
+    ]
+   },
+   "how": "手関節掌側横紋の橈側端（太淵）と尺側端（神門）の中点を皮膚に戻した点"
+  },
+  "patella_base": {
+   "name": "膝蓋骨上縁",
+   "rule": {
+    "type": "bone",
+    "node": "Patella",
+    "pick": "top"
+   },
+   "how": "膝蓋骨でいちばん上の点"
+  },
+  "patella_apex": {
+   "name": "膝蓋骨尖",
+   "rule": {
+    "type": "bone",
+    "node": "Patella",
+    "pick": "bottom"
+   },
+   "how": "膝蓋骨でいちばん下の点"
+  },
+  "tibial_condyle": {
+   "name": "脛骨内側顆下縁",
+   "rule": {
+    "type": "point",
+    "code": "SP9"
+   },
+   "how": "脛骨内側顆下縁の陥凹にある陰陵泉の点"
+  },
+  "med_malleolus": {
+   "name": "内果尖",
+   "rule": {
+    "type": "bone",
+    "node": "Tibia",
+    "pick": "medial_prominence"
+   },
+   "how": "内果の最頂点（教科書の体表指標）：脛骨の下端 40 mm のうち、いちばん内側に出ている点"
+  },
+  "lat_malleolus": {
+   "name": "外果尖",
+   "rule": {
+    "type": "bone",
+    "node": "Fibula",
+    "pick": "lateral_prominence"
+   },
+   "how": "外果の最頂点（教科書の体表指標）：腓骨の下端 40 mm のうち、いちばん外側に出ている点"
+  },
+  "greater_trochanter": {
+   "name": "大転子頂点",
+   "rule": {
+    "type": "bone",
+    "node": "Femur",
+    "pick": "trochanter_top"
+   },
+   "how": "大転子の最頂点（教科書の体表指標「大転子頂点」）：大腿骨の上端 120 mm のうち外側の部分（いちばん外側の点から 35 mm 以内）で、いちばん上の点"
+  },
+  "popliteal_crease": {
+   "name": "膝窩",
+   "rule": {
+    "type": "point",
+    "code": "BL40"
+   },
+   "how": "膝窩横紋の中点にある委中の点"
+  },
+  "popliteal_lateral": {
+   "name": "膝窩",
+   "rule": {
+    "type": "point",
+    "code": "BL39"
+   },
+   "how": "膝窩横紋の外側端にある委陽の点（外果尖までを下腿外側で測るため外側端を使う）"
+  },
+  "gluteal_fold": {
+   "name": "殿溝",
+   "rule": {
+    "type": "point",
+    "code": "BL36"
+   },
+   "how": "殿溝の中点にある承扶の点"
+  },
+  "sole": {
+   "name": "足底",
+   "rule": {
+    "type": "acu361",
+    "id": "sole"
+   },
+   "how": "Acu361 の目印（内果尖の真下の足底）"
+  },
+  "finger_tip": {
+   "name": "中指尖",
+   "rule": {
+    "type": "point",
+    "code": "PC9"
+   },
+   "how": "中指先端の中央にある中衝の点"
+  },
+  "heel": {
+   "name": "踵",
+   "rule": {
+    "type": "bone",
+    "node": "Calcaneus",
+    "pick": "most_posterior"
+   },
+   "how": "踵骨でいちばん後ろの点"
+  },
+  "toe_tip": {
+   "name": "足指",
+   "rule": {
+    "type": "bone",
+    "node": "Distal phalanx of",
+    "pick": "toe_front"
+   },
+   "how": "足の指の末節骨のうち、いちばん前に出ている点（いちばん長い指の先）"
+  }
+ },
+ "rulers": [
+  {
+   "id": "head_hairlines",
+   "from": "ant_hairline",
+   "to": "post_hairline",
+   "cun": 12,
+   "region": "head",
+   "sides": "M"
+  },
+  {
+   "id": "head_glabella",
+   "from": "glabella",
+   "to": "ant_hairline",
+   "cun": 3,
+   "region": "head",
+   "sides": "M"
+  },
+  {
+   "id": "head_frontal_corners",
+   "from": "frontal_corner",
+   "to": "frontal_corner",
+   "cun": 9,
+   "region": "head",
+   "sides": "LR"
+  },
+  {
+   "id": "head_mastoids",
+   "from": "mastoid",
+   "to": "mastoid",
+   "cun": 9,
+   "region": "head",
+   "sides": "LR"
+  },
+  {
+   "id": "chest_sternum",
+   "from": "jugular_notch",
+   "to": "xiphisternal",
+   "cun": 9,
+   "region": "trunk",
+   "sides": "M"
+  },
+  {
+   "id": "abdomen_upper",
+   "from": "xiphisternal",
+   "to": "navel",
+   "cun": 8,
+   "region": "trunk",
+   "sides": "M"
+  },
+  {
+   "id": "abdomen_lower",
+   "from": "navel",
+   "to": "pubic_top",
+   "cun": 5,
+   "region": "trunk",
+   "sides": "M"
+  },
+  {
+   "id": "chest_nipples",
+   "from": "nipple",
+   "to": "nipple",
+   "cun": 8,
+   "region": "trunk",
+   "sides": "LR"
+  },
+  {
+   "id": "back_scapulae",
+   "from": "scapula_medial",
+   "to": "scapula_medial",
+   "cun": 6,
+   "region": "back",
+   "sides": "LR",
+   "label": "左右の肩甲棘内端縁間"
+  },
+  {
+   "id": "hand",
+   "from": "wrist_crease",
+   "to": "finger_tip",
+   "cun": 8.5,
+   "region": "arm",
+   "sides": "each"
+  },
+  {
+   "id": "upper_arm",
+   "from": "axillary_fold",
+   "to": "cubital_crease",
+   "cun": 9,
+   "region": "arm",
+   "sides": "each"
+  },
+  {
+   "id": "forearm",
+   "from": "cubital_crease",
+   "to": "wrist_crease",
+   "cun": 12,
+   "region": "arm",
+   "sides": "each"
+  },
+  {
+   "id": "thigh_front",
+   "from": "pubic_top",
+   "to": "patella_base",
+   "cun": 18,
+   "region": "leg",
+   "sides": "each"
+  },
+  {
+   "id": "leg_patella_malleolus",
+   "from": "patella_apex",
+   "to": "med_malleolus",
+   "cun": 15,
+   "region": "leg",
+   "sides": "each"
+  },
+  {
+   "id": "knee_condyle_patella",
+   "from": "tibial_condyle",
+   "to": "patella_apex",
+   "cun": 2,
+   "region": "leg",
+   "sides": "each"
+  },
+  {
+   "id": "leg_medial",
+   "from": "tibial_condyle",
+   "to": "med_malleolus",
+   "cun": 13,
+   "region": "leg",
+   "sides": "each"
+  },
+  {
+   "id": "thigh_lateral",
+   "from": "greater_trochanter",
+   "to": "popliteal_crease",
+   "cun": 19,
+   "region": "leg",
+   "sides": "each"
+  },
+  {
+   "id": "thigh_back",
+   "from": "gluteal_fold",
+   "to": "popliteal_crease",
+   "cun": 14,
+   "region": "leg",
+   "sides": "each"
+  },
+  {
+   "id": "leg_lateral",
+   "from": "popliteal_lateral",
+   "to": "lat_malleolus",
+   "cun": 16,
+   "region": "leg",
+   "sides": "each"
+  },
+  {
+   "id": "foot_malleolus_sole",
+   "from": "med_malleolus",
+   "to": "sole",
+   "cun": 3,
+   "region": "leg",
+   "sides": "each"
+  },
+  {
+   "id": "foot_length",
+   "from": "toe_tip",
+   "to": "heel",
+   "cun": 12,
+   "region": "leg",
+   "sides": "each"
+  }
+ ]
+}

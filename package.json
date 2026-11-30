@@ -1,0 +1,18 @@
+{
+  "name": "acu3d",
+  "private": true,
+  "version": "0.1.0",
+  "description": "東洋医学3Dアトラス（スマホ・iPad専用）",
+  "type": "module",
+  "scripts": {
+    "data": "python3 tools/build.py && python3 tools/build_app.py",
+    "bundle": "node tools/bundle.mjs",
+    "build": "npm run data && npm run bundle",
+    "serve": "python3 -m http.server 8361 --directory docs"
+  },
+  "devDependencies": {
+    "esbuild": "0.28.2",
+    "gltfpack": "1.3.0",
+    "three": "0.179.1"
+  }
+}
