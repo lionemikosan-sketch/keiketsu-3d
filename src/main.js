@@ -322,7 +322,7 @@ async function main() {
         <p>${esc(p.loc)}</p>
         ${p.alt ? `<p class="alt"><b>別説</b>${esc(p.alt)}</p>` : ''}
         ${p.eff ? `<h3>おもな効果</h3><p>${esc(p.eff)}</p>` : ''}
-        <p class="rv">位置：Acu361（WHO 2008）${site?.edited ? '・監修で修正済み' : ''}　位置の監修 ${rvText(p.rv.coord)}</p>
+        <p class="rv">位置：Acu361（WHO 2008）${site?.edited ? (site.auto ? '・教科書と照合して修正' : '・監修で修正済み') : ''}　位置の監修 ${rvText(p.rv.coord)}</p>
         ${admin ? admin.sectionHtml(p, siteId) : ''}
       </div>`;
     sheet.hidden = false;

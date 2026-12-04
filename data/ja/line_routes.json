@@ -139,6 +139,7 @@
      "codes": [
       "GB21",
       "wp:gb_axilla",
+      "wp:gb_axilla_low",
       "GB22"
      ],
      "dash": true,
@@ -146,9 +147,8 @@
       "GB21>wp:gb_axilla": {
        "max_abs_x": 158
       },
-      "wp:gb_axilla>GB22": {
-       "max_abs_x": 163
-      }
+      "wp:gb_axilla>wp:gb_axilla_low": {},
+      "wp:gb_axilla_low>GB22": {}
      }
     },
     {
@@ -171,6 +171,11 @@
      150.0,
      1340.0,
      -70.0
+    ],
+    "gb_axilla_low": [
+     166.0,
+     1250.0,
+     -45.0
     ]
    },
    "reason": "教科書の流注図：肩井から淵腋へは、わきの下を通る点線でつなぐ。Acu361 は肩井から前頸部の欠盆（胃経）を通していた"

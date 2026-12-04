@@ -28,6 +28,7 @@ ROOT = Path(__file__).resolve().parent.parent
 D = ROOT / "data"
 OUT = ROOT / "docs"
 DATA_ONLY = "--data" in sys.argv
+AUTO_BY = "経絡テキスト制作時の照合"
 
 # 経脈の色。Acu361 の表示（MIT）と同じ。並んで走る経脈ほど違う色で、色覚の違いでも見分けやすいよう選ばれている
 COLORS = {"LU": "#d9648a", "LI": "#a63c8c", "ST": "#8b5a2e", "SP": "#b5880f", "HT": "#d2453b", "SI": "#3d8fd6",
@@ -203,6 +204,8 @@ def main():
                 site["o"] = s["original_pos"]                       # 監修で直す前の Acu361 の位置
             if s["src"] != "acu361":
                 site["edited"] = True
+                if s.get("by") == AUTO_BY:
+                    site["auto"] = True                             # 先生の監修ではなく、資料と3Dモデルの照合で直した点
             sites.append(site)
         rv = p["review"]
         points.append({

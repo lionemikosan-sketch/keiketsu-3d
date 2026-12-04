@@ -263,7 +263,14 @@ new_lines, rerouted = apply_routes(new_lines, routes, {i: f["pos"] for i, f in f
 regenerated = regenerated + rerouted
 for r in regenerated:
     seg = next(s for s in new_lines["meridians"][r["meridian"]]["lines"][r["side"]] if s["id"] == r["segment"])
-    hs = [skin_distance(q) for q in seg["points"][::3]]
+    # 引き直した区間だけを調べる（直していない区間は Acu361 の線のまま）
+    span = []
+    for iv in r.get("intervals", []):
+        a = iv.split("→")[0]
+        if a in seg["codes"]:
+            i = seg["codes"].index(a)
+            span += seg["points"][seg["knots"][i]:seg["knots"][i + 1] + 1]
+    hs = [skin_distance(q) for q in (span or seg["points"])[::3]]
     # 点線（体の内側を通る流れ）は、わきの下などで腕の皮膚に触れることがあるので、離れすぎていないかだけを見る
     if (max(hs) > 2.5 or min(hs) < 0.3) and not (seg.get("dash") and max(hs) <= 5):
         FAIL(f"引き直した経脈の線 {r['meridian']} {r['side']} {r['segment']} が皮膚から {min(hs):.1f}〜{max(hs):.1f} mm（1.2 mm のはず）")
