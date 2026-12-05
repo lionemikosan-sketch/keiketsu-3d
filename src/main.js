@@ -357,6 +357,11 @@ async function main() {
   const anatBox = $('#anat');
   let anatNames = null;
   const LAYER_JA = { muscle: '筋肉', bone: '骨' };
+  // 人体モデルは僧帽筋の上と下の部品の英語名が入れ違っている（首の側の部品が Ascending）。画面に出す名前を直す
+  const EN_FIX = {
+    'Ascending part of trapezius muscle': 'Descending part of trapezius muscle',
+    'Descending part of trapezius muscle': 'Ascending part of trapezius muscle',
+  };
   async function showAnat(an) {
     if (!sheet.hidden) closeSheet();
     if (!anatNames) {
@@ -371,7 +376,7 @@ async function main() {
         <h2>${esc(ja || base)}</h2>${side ? `<span class="an-side">${side}</span>` : ''}
         <button class="x" aria-label="閉じる">×</button>
       </div>
-      <p class="an-en">${esc(base)}</p>
+      <p class="an-en">${esc(EN_FIX[base] || base)}</p>
       ${ja ? `<p class="an-note">日本語名は監修待ちです（英語名は Z-Anatomy）</p>` : ''}`;
     anatBox.hidden = false;
   }

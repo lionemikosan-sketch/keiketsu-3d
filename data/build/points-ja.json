@@ -1,6 +1,6 @@
 {
  "dataset": "東洋医学3Dアトラス 経穴データ",
- "built": "2026-12-04",
+ "built": "2026-12-05",
  "license": "CC-BY-SA-4.0",
  "attribution": [
   "Acu361 (Zhang, Reese, He, Zhu, 2026, doi:10.5281/zenodo.24448101) - CC-BY-SA 4.0",
@@ -17402,6 +17402,26 @@
    "side": "R",
    "segment": "trunk2",
    "intervals": [],
+   "route": true
+  },
+  {
+   "meridian": "LU",
+   "side": "L",
+   "segment": "main",
+   "intervals": [
+    "LU6→LU7",
+    "LU7→LU8"
+   ],
+   "route": true
+  },
+  {
+   "meridian": "LU",
+   "side": "R",
+   "segment": "main",
+   "intervals": [
+    "LU6→LU7",
+    "LU7→LU8"
+   ],
    "route": true
   }
  ]

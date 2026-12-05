@@ -22,7 +22,7 @@ const COVERED = { x: [-35, 35], y: [720, 840], z: [-3, 115] };
 // 眼球（data/display/eyes.glb）の色：白目・虹彩・瞳（水晶体）
 const EYE_COLOR = { Sclera: ['#f3eee6', 0.3], Iris: ['#5a3b28', 0.5], Lens: ['#120d0b', 0.2] };
 // 筋肉の層で表示しないもの：筋を覆う筋膜・筋間中隔と、奥にある滑液包・腱鞘（筋の形が見えるように）
-const HIDE_IN_MUSCLE = /fascia|intermuscular septum|bursa|bursae|tendon sheath|synovial sheath|common flexor tendon sheath/i;
+const HIDE_IN_MUSCLE = /fascia(?!e latae)|intermuscular septum|bursa|bursae|tendon sheath|synovial sheath|common flexor tendon sheath/i;
 export const VIEWS = {
   front: [0, 0.08, 1], back: [0, 0.08, -1], left: [1, 0.05, 0], right: [-1, 0.05, 0],
 };

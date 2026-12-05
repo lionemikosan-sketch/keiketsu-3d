@@ -1,6 +1,6 @@
 // 自動で作るファイル（tools/bundle.mjs）。直接直さない
-const V = 'acu3d-0163a2a810';
-const SHELL = ["./","app.js?v=0163a2a810","style.css?v=0163a2a810","manifest.webmanifest","icon-180.png","icon-192.png","icon-512.png","data/atlas.json?v=0163a2a810","body/skin.glb?v=0163a2a810","body/garment.glb?v=0163a2a810","body/eyes.glb?v=0163a2a810"];
+const V = 'acu3d-0a9f471737';
+const SHELL = ["./","app.js?v=0a9f471737","style.css?v=0a9f471737","manifest.webmanifest","icon-180.png","icon-192.png","icon-512.png","data/atlas.json?v=0a9f471737","body/skin.glb?v=0a9f471737","body/garment.glb?v=0a9f471737","body/eyes.glb?v=0a9f471737"];
 self.addEventListener('install', (e) => {
   e.waitUntil(caches.open(V).then((c) => c.addAll(SHELL)).then(() => self.skipWaiting()));
 });
