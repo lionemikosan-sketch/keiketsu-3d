@@ -10,6 +10,8 @@
      "id": "leg",
      "codes": [
       "ST30",
+      "wp:st_groin_in",
+      "wp:st_groin_out",
       "ST31",
       "ST32",
       "ST33",
@@ -32,11 +34,35 @@
       },
       "ST40>ST41": {
        "template": "ST39>ST41"
+      },
+      "ST30>wp:st_groin_in": {
+       "chord": true,
+       "same_side": true
+      },
+      "wp:st_groin_in>wp:st_groin_out": {
+       "chord": true,
+       "same_side": true
+      },
+      "wp:st_groin_out>ST31": {
+       "chord": true,
+       "same_side": true
       }
      }
     }
    ],
-   "reason": "教科書（経絡経穴概論）の流注の順「下巨虚 → 豊隆 → 解渓」に合わせる。Acu361 は条口から豊隆への短い枝で描いていた（2026-11-30 ユーザー指定）"
+   "reason": "教科書（経絡経穴概論）の流注の順「下巨虚 → 豊隆 → 解渓」に合わせる。Acu361 は条口から豊隆への短い枝で描いていた（2026-11-30 ユーザー指定） ／ 気衝から髀関へは少し下を回る（2026-12-09、ツボ単・教科書の図と同じく下って外へ）。髀関は教科書の取り方どおり気衝とほぼ同じ高さなので、まっすぐ結ぶと急脈・衝門の真上を通っていた",
+   "waypoints": {
+    "st_groin_in": [
+     48.0,
+     826.0,
+     60.3
+    ],
+    "st_groin_out": [
+     95.0,
+     827.0,
+     73.6
+    ]
+   }
   },
   {
    "meridian": "BL",
@@ -181,35 +207,54 @@
    "reason": "教科書の流注図：肩井から淵腋へは、わきの下を通る点線でつなぐ。Acu361 は肩井から前頸部の欠盆（胃経）を通していた"
   },
   {
-   "meridian": "LU",
-   "replace": "main",
+   "meridian": "LR",
+   "replace": "trunk",
    "segments": [
     {
-     "id": "main",
+     "id": "trunk",
      "codes": [
-      "LU1",
-      "LU2",
-      "LU3",
-      "LU4",
-      "LU5",
-      "LU6",
-      "LU7",
-      "LU8",
-      "LU9",
-      "LU10",
-      "LU11"
+      "LR12",
+      "wp:lr_abd1",
+      "wp:lr_abd2",
+      "wp:lr_abd3",
+      "LR13",
+      "LR14"
      ],
+     "same_side": true,
      "pairs": {
-      "LU6>LU7": {
+      "LR12>wp:lr_abd1": {
        "chord": true
       },
-      "LU7>LU8": {
+      "wp:lr_abd1>wp:lr_abd2": {
+       "chord": true
+      },
+      "wp:lr_abd2>wp:lr_abd3": {
+       "chord": true
+      },
+      "wp:lr_abd3>LR13": {
        "chord": true
       }
      }
     }
    ],
-   "reason": "列欠の位置を直したあと、線が列欠の手前で外へふくらみ、列欠でジグザグになっていた。孔最 → 列欠 → 経渠を皮膚の上でまっすぐ結ぶ"
+   "waypoints": {
+    "lr_abd1": [
+     82.8,
+     920.0,
+     86.9
+    ],
+    "lr_abd2": [
+     115.5,
+     1000.0,
+     77.7
+    ],
+    "lr_abd3": [
+     127.8,
+     1030.0,
+     64.9
+    ]
+   },
+   "reason": "教科書の流注図とツボ単の図：急脈から章門へは下腹部をまっすぐ斜めに上がる。Acu361 の線は鼡径部に沿って外へ回り、維道・五枢（胆経）の真上を通っていた。正面から見て急脈と章門を結ぶ直線の上に通過点を置く（2026-12-09）"
   }
  ]
 }
