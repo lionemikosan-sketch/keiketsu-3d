@@ -154,6 +154,7 @@ export class Viewer {
     const mat = new THREE.MeshStandardMaterial({ color: st.color, roughness: st.roughness, metalness: 0, side: THREE.DoubleSide });
     const L = { group: new THREE.Group(), material: mat, state: 'loading' };
     L.group.visible = false;
+    L.group.userData.layerId = id;
     this.scene.add(L.group);
     this.layers[id] = L;
     L.promise = new Promise((resolve, reject) => {
@@ -403,6 +404,12 @@ export class Viewer {
 
   setFilter(m) { this.filter = m; this.refreshStates(); }
   setShowLines(on) { this.showLines = on; this.refreshStates(); }
+  // 経穴の点と線をまとめて隠す（筋肉クイズのとき）
+  setAcuHidden(on) {
+    this.acuHidden = on;
+    for (const o of [this.points, this.lineGroup, this.markers]) if (o) o.visible = !on;
+    this.dirty = true;
+  }
 
   // ---------------------------------------------------------------- 経脈の線
   buildLines() {
@@ -698,15 +705,63 @@ export class Viewer {
     return hit ? { layer: hit.object.userData.layer, name: hit.object.userData.zname, object: hit.object } : null;
   }
 
-  // 選んだ部位をオレンジに光らせる（null で消す）
-  highlight(mesh) {
-    if (this.hl) { this.hl.mesh.material = this.hl.mat; this.hl = null; }
-    if (mesh) {
+  // 選んだ部位をオレンジに光らせる（null で消す）。部品が分かれた筋のために、配列でも受ける
+  // isolate：同じ層のほかの部品を半透明にして、深いところの筋も見えるようにする
+  highlight(mesh, { isolate = false } = {}) {
+    if (this.hl) { for (const h of this.hl) h.mesh.material = h.mat; this.hl = null; }
+    if (this.faded) { for (const h of this.faded) h.mesh.material = h.mat; this.faded = null; }
+    const list = (Array.isArray(mesh) ? mesh : [mesh]).filter(Boolean);
+    if (list.length) {
       this.hlMat ||= new THREE.MeshStandardMaterial({ color: '#F58A3C', emissive: '#7A2E00', emissiveIntensity: 0.35, roughness: 0.55, side: THREE.DoubleSide });
-      this.hl = { mesh, mat: mesh.material };
-      mesh.material = this.hlMat;
+      this.hl = list.map((m) => ({ mesh: m, mat: m.material }));
+      for (const m of list) m.material = this.hlMat;
+      if (isolate) {
+        this.fadeMat ||= new THREE.MeshStandardMaterial({ color: '#B8746A', roughness: 0.8, transparent: true, opacity: 0.13, depthWrite: false });
+        const keep = new Set(list), layers = new Set();
+        list.forEach((m) => { let o = m; while (o && !o.userData.layerId) o = o.parent; if (o) layers.add(o); });
+        this.faded = [];
+        for (const g of layers) g.traverse((o) => { if (o.isMesh && !keep.has(o)) { this.faded.push({ mesh: o, mat: o.material }); o.material = this.fadeMat; } });
+      }
     }
     this.dirty = true;
+  }
+
+  // 層（'muscle' など）の中から、人体モデルの英語名（左右の .l .r を除いた名前）が names に入る部品
+  meshesNamed(layer, names) {
+    const set = new Set(names), out = [];
+    this.layers[layer]?.group.traverse((o) => {
+      if (o.isMesh && o.visible && set.has((o.userData.zname || '').replace(/\.(l|r)$/, ''))) out.push(o);
+    });
+    return out;
+  }
+
+  // 部品が画面に収まるように寄る。左右にある筋は左側（体の左）に寄る
+  // lift：画面の下をカードが覆うとき、筋を上へずらす割合（画面の高さに対して）
+  frameMeshes(meshes, { lift = 0 } = {}) {
+    if (!meshes.length) return;
+    const left = meshes.filter((m) => /\.l$/.test(m.userData.zname || ''));
+    const box = new THREE.Box3();
+    for (const m of left.length ? left : meshes) box.expandByObject(m);
+    const c = box.getCenter(new THREE.Vector3());
+    const r = Math.max(box.getSize(new THREE.Vector3()).length() / 2, 40);
+    // 体の中心の軸から外へ向かう向きで見る。中心に近い筋は、前にあれば前から、後ろなら後ろから
+    const dir = new THREE.Vector3(c.x, 0, c.z - 20);
+    if (dir.length() < 30) dir.set(0, 0, c.z >= 20 ? 1 : -1);
+    dir.normalize();
+    dir.y = 0.12;
+    dir.normalize();
+    const vf = THREE.MathUtils.degToRad(this.camera.fov) / 2;
+    // カードが下を覆うときは、筋の高さが画面の半分に収まる距離まで下がる
+    const dist = THREE.MathUtils.clamp(Math.max(r / Math.sin(vf) * 1.15, lift ? r / Math.tan(vf) * 2 : 0), 220, 2600);
+    const eye = c.clone().addScaledVector(dir, dist);
+    if (lift) {
+      // 見る点を画面の下へずらすと、筋は画面の上に来る
+      const h = 2 * dist * Math.tan(vf);
+      const up = new THREE.Vector3(0, 1, 0).sub(dir.clone().multiplyScalar(dir.y)).normalize();
+      c.addScaledVector(up, -h * lift);
+      eye.addScaledVector(up, -h * lift);
+    }
+    this.flyTo(c, eye);
   }
 
   updatePointUniforms(mat, w, h) {

@@ -330,6 +330,24 @@ def main():
     anat = json.loads((D / "ja/anatomy.json").read_text(encoding="utf-8"))
     (OUT / "data/anatomy.json").write_text(json.dumps({"status": anat["status"], "bone": anat["bone"], "muscle": anat["muscle"]},
                                                       ensure_ascii=False, separators=(",", ":")), encoding="utf-8")
+    # 筋肉図鑑（クイズにも使う）。人体モデルの筋（英語名）とつなぐ：モデルの日本語名か、そのかっこ書きを除いた名前が match にあればその筋
+    mus = json.loads((D / "ja/muscles.json").read_text(encoding="utf-8"))
+    en_of = {}
+    for en, ja in anat["muscle"].items():
+        for key in (ja, re.sub(r"（.*?）", "", ja)):
+            hit = next((m for m in mus["muscles"] if key in m["match"]), None)
+            if hit:
+                en_of.setdefault(hit["id"], []).append(en)
+                break
+    mlist = []
+    for m in mus["muscles"]:
+        o = {k: v for k, v in m.items() if k != "match"}
+        if en_of.get(m["id"]):
+            o["en"] = sorted(en_of[m["id"]])
+        mlist.append(o)
+    (OUT / "data/muscles.json").write_text(json.dumps({"status": mus["status"], "regions": mus["regions"], "muscles": mlist},
+                                                      ensure_ascii=False, separators=(",", ":")), encoding="utf-8")
+    print(f"書き出した: docs/data/muscles.json（筋 {len(mlist)}、3D とつながった筋 {len(en_of)}）")
     dest = OUT / "data/atlas.json"
     dest.write_text(json.dumps(out, ensure_ascii=False, separators=(",", ":")), encoding="utf-8")
     print(f"書き出した: {dest.relative_to(ROOT)}（{dest.stat().st_size // 1024} KB）。下着の表面に出した点 {lifted}、線の点 {nlift}")

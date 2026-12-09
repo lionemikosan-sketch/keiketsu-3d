@@ -22,7 +22,7 @@ await build({
 fs.copyFileSync(path.join(SRC, 'style.css'), path.join(OUT, 'style.css'));
 
 const SHELL = ['index.html', 'app.js', 'style.css', 'manifest.webmanifest', 'icon-180.png', 'icon-192.png', 'icon-512.png', 'data/atlas.json', 'body/skin.glb', 'body/garment.glb', 'body/eyes.glb'];
-const LAZY = ['body/muscle.glb', 'body/bone.glb', 'data/anatomy.json'];
+const LAZY = ['body/muscle.glb', 'body/bone.glb', 'data/anatomy.json', 'data/muscles.json'];
 const h = createHash('sha256');
 for (const f of ['app.js', 'style.css', 'data/atlas.json', ...SHELL.filter((f) => f.startsWith('body/')), ...LAZY]) {
   const p = path.join(OUT, f);
